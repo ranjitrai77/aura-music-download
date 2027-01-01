@@ -11,7 +11,7 @@ Official landing page & one-click download hub for **AuraAudio** (Android APK, W
 - One-click UPI copy (`trexix07@ptyes`), Pay via UPI, Buy Me a Coffee, Instagram, and GitHub links
 
 ## License
-AuraAudio apps are distributed under **GPL-3.0**.
+Licensed under the **Apache License 2.0** ([LICENSE](LICENSE)).
 
 ---
 Made by [@rai_satyam7](https://instagram.com/rai_satyam7) on Instagram.
