@@ -1653,18 +1653,37 @@
       return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>`;
     }
 
-    function renderDownloads(filter = "all") {
+    let currentFilter = "all";
+
+    function formatMB(bytes) {
+      if (!bytes || bytes <= 0) return "—";
+      return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+    }
+
+    function renderDownloads(filter = currentFilter) {
+      currentFilter = filter;
       const androidGrid = document.getElementById("grid-android");
       const desktopGrid = document.getElementById("grid-desktop");
       const androidGroup = document.getElementById("dl-android-group");
       const desktopGroup = document.getElementById("dl-desktop-group");
 
-      const makeCard = (item) => `
-        <article class="dl-card${item.recommended ? " featured" : ""}">
+      const makeCard = (item) => {
+        const isLive = item.live !== false;
+        const badgeText = isLive ? (item.recommended ? "Live · Recommended" : "Live Download") : "Upload Pending";
+        const btnHtml = isLive
+          ? `<a href="${item.url}" class="btn ${item.recommended ? "btn-primary" : "btn-secondary"} btn-sm dl-btn" download>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download
+            </a>`
+          : `<button type="button" class="btn btn-secondary btn-sm dl-btn" disabled style="opacity:0.6;cursor:not-allowed;">
+              Awaiting Release Upload
+            </button>`;
+        return `
+        <article class="dl-card${item.recommended && isLive ? " featured" : ""}">
           <div>
             <div class="dl-top">
               <div class="dl-icon">${platformIcon(item.platform)}</div>
-              <span class="dl-tag${item.recommended ? " rec" : ""}">${item.badge}</span>
+              <span class="dl-tag${isLive ? " rec" : ""}">${badgeText}</span>
             </div>
             <h4>${item.title}</h4>
             <p>${item.desc}</p>
@@ -1673,11 +1692,9 @@
               <span>${item.size}</span>
             </div>
           </div>
-          <a href="${item.url}" class="btn ${item.recommended ? "btn-primary" : "btn-secondary"} btn-sm dl-btn" download>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            Download
-          </a>
+          ${btnHtml}
         </article>`;
+      };
 
       const androidItems = DOWNLOADS.filter(d => d.group === "android" && (filter === "all" || filter === d.platform));
       const desktopItems = DOWNLOADS.filter(d => d.group === "desktop" && (filter === "all" || filter === d.platform));
@@ -1689,28 +1706,41 @@
       desktopGroup.classList.toggle("hidden", desktopItems.length === 0);
     }
 
-    // Detect OS to personalize hero download button
+    // Detect OS to personalize hero download button (prefers a live public HTTP 200 build)
     function detectOS() {
       const ua = navigator.userAgent.toLowerCase();
       const btn = document.getElementById("hero-primary-btn");
       const label = document.getElementById("hero-primary-label");
       const hint = document.getElementById("hero-os-hint");
-      if (/android/.test(ua)) {
-        btn.href = DOWNLOADS[0].url;
-        label.textContent = "Download Android APK";
-        hint.textContent = "Detected Android · v1.4.28 ARM64";
-      } else if (/win/.test(ua)) {
-        btn.href = DOWNLOADS[2].url;
-        label.textContent = "Download for Windows";
-        hint.textContent = "Detected Windows · v1.2.1 Setup EXE";
-      } else if (/mac/.test(ua)) {
-        btn.href = DOWNLOADS[4].url;
-        label.textContent = "Download for macOS";
-        hint.textContent = "Detected macOS · v1.2.1 Universal DMG";
-      } else if (/linux/.test(ua)) {
-        btn.href = DOWNLOADS[5].url;
-        label.textContent = "Download for Linux";
-        hint.textContent = "Detected Linux · v1.2.1 AppImage";
+      const pick = (idx) => (DOWNLOADS[idx] && DOWNLOADS[idx].live !== false ? DOWNLOADS[idx] : null);
+      let chosen = null;
+      let text = "Download AuraAudio";
+      let note = "Live public build ready";
+
+      if (/android/.test(ua) && pick(0)) {
+        chosen = pick(0); text = "Download Android APK"; note = `Detected Android · ${chosen.version} ARM64`;
+      } else if (/win/.test(ua) && pick(2)) {
+        chosen = pick(2); text = "Download for Windows"; note = `Detected Windows · ${chosen.version} Setup EXE`;
+      } else if (/mac/.test(ua) && pick(4)) {
+        chosen = pick(4); text = "Download for macOS"; note = `Detected macOS · ${chosen.version} Universal DMG`;
+      } else if (/linux/.test(ua) && pick(5)) {
+        chosen = pick(5); text = "Download for Linux"; note = `Detected Linux · ${chosen.version} AppImage`;
+      }
+
+      if (!chosen) {
+        chosen = DOWNLOADS.find(d => d.live !== false) || DOWNLOADS[2];
+        if (chosen.platform === "windows") {
+          text = "Download for Windows"; note = `Live public build · ${chosen.version} Setup EXE`;
+        } else if (chosen.platform === "android") {
+          text = "Download Android APK"; note = `Live public build · ${chosen.version} ARM64`;
+        } else if (chosen.platform === "macos") {
+          text = "Download for macOS"; note = `Live public build · ${chosen.version} Universal DMG`;
+        }
+      }
+      if (chosen) {
+        btn.href = chosen.url;
+        label.textContent = text;
+        hint.textContent = note;
       }
     }
 
@@ -1850,17 +1880,68 @@
     }, { threshold: 0.12 });
     document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
 
-    // Optional live refresh from public auraaudio-releases (keeps latest verified links if public repo has newer)
+    // Live backend sync with public ranjitrai77/auraaudio-releases (all releases, Android + Desktop)
+    const MATCHERS = [
+      (n) => /arm64.*\.apk$/i.test(n),
+      (n) => /armv7.*\.apk$/i.test(n),
+      (n) => /windows.*setup.*\.exe$/i.test(n),
+      (n) => /windows.*portable.*\.zip$/i.test(n),
+      (n) => /macos.*\.dmg$/i.test(n),
+      (n) => /linux.*\.appimage$/i.test(n),
+      (n) => /amd64\.deb$/i.test(n),
+      (n) => /linux.*\.flatpak$/i.test(n),
+      (n) => /linux.*\.rpm$/i.test(n),
+      (n) => /linux.*\.tar\.gz$/i.test(n)
+    ];
+
     async function syncPublicReleases() {
+      const statusEl = document.getElementById("sync-status");
       try {
-        const res = await fetch("https://api.github.com/repos/ranjitrai77/auraaudio-releases/releases/latest");
+        const res = await fetch("https://api.github.com/repos/ranjitrai77/auraaudio-releases/releases?per_page=20");
         if (!res.ok) return;
-        const data = await res.json();
-        const apks = (data.assets || []).filter(a => a.name.endsWith(".apk"));
-        if (apks.length > 0) {
-          document.getElementById("sync-status").textContent = `Live synced with auraaudio-releases (${data.tag_name})`;
+        const releases = await res.json();
+        const published = Array.isArray(releases) ? releases.filter(r => !r.draft && !r.prerelease) : [];
+        let liveCount = 0;
+
+        DOWNLOADS.forEach((item, idx) => {
+          const matcher = MATCHERS[idx];
+          let found = null;
+          let foundTag = item.version;
+          for (const rel of published) {
+            const asset = (rel.assets || []).find(a => matcher && matcher(a.name));
+            if (asset) {
+              found = asset;
+              foundTag = rel.tag_name || item.version;
+              break;
+            }
+          }
+          if (found) {
+            item.url = found.browser_download_url;
+            item.size = formatMB(found.size);
+            item.version = foundTag;
+            item.live = true;
+            liveCount++;
+          } else {
+            item.live = false;
+          }
+        });
+
+        // Update SHA256SUMS link if available
+        for (const rel of published) {
+          const sums = (rel.assets || []).find(a => a.name === "SHA256SUMS.txt");
+          if (sums) {
+            const sumLink = document.querySelector(".sync-bar a");
+            if (sumLink) sumLink.href = sums.browser_download_url;
+            break;
+          }
         }
-      } catch {}
+
+        renderDownloads(currentFilter);
+        detectOS();
+        statusEl.textContent = `Connected to auraaudio-releases · ${liveCount}/${DOWNLOADS.length} builds live for one-click download`;
+      } catch {
+        statusEl.textContent = "Showing public builds · live API check unavailable";
+      }
     }
 
     // Boot
