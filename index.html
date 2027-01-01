@@ -1,2197 +1,1876 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="default" data-mode="dark">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="theme-color" content="#050507" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://api.github.com; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
-<meta name="referrer" content="strict-origin-when-cross-origin" />
-<meta name="google-site-verification" content="uLHS3p7YC1K8mt4oev8U1YDXnhrK93V5GeXHtXQs6k4" />
-<title>AuraAudio — Ad-Free Music Streaming for Android &amp; Desktop</title>
-<link rel="icon" type="image/png" href="assets/logo.png" />
-<meta name="description" content="Download AuraAudio for Android (APK), Windows (EXE &amp; Portable ZIP), macOS (DMG), and Linux. Ad-free streaming, synced lyrics, offline playback, and native Go desktop engine." />
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AuraAudio — Download for Android &amp; Desktop</title>
+  <meta name="description" content="Download AuraAudio for Android (APK v1.4.28), Windows, macOS, and Linux (Desktop v1.2.1). Ad-free music streaming, synced lyrics, offline playback, and 5 unified appearance themes." />
+  <link rel="icon" href="assets/logo-sm.webp" type="image/webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0c0c0e;
+      --bg-alt: #121216;
+      --surface: #16161b;
+      --surface-elevated: #1e1e25;
+      --surface-glass: rgba(22, 22, 27, 0.72);
+      --text: #f5f5f7;
+      --text-muted: #9e9ea8;
+      --accent: #e63946;
+      --accent-hover: #f24b58;
+      --accent-ink: #ffffff;
+      --accent-soft: rgba(230, 57, 70, 0.14);
+      --secondary: #f4a261;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --radius-xs: 8px;
+      --shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.65);
+      --shadow-sm: 0 10px 30px -15px rgba(0, 0, 0, 0.5);
+      --font-display: "Space Grotesk", system-ui, sans-serif;
+      --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --nav-h: 72px;
+    }
 
-  :root {
-    --bg: #050507;
-    --bg-2: #0a0a0f;
-    --card: rgba(16, 16, 22, 0.62);
-    --card-solid: #0f0f15;
-    --border: rgba(255, 255, 255, 0.08);
-    --border-strong: rgba(255, 255, 255, 0.16);
-    --text: #f7f7fa;
-    --muted: #a1a1aa;
-    --subtle: #71717a;
-    --crimson: #e50914;
-    --crimson-2: #ff2e3b;
-    --crimson-glow: rgba(229, 9, 20, 0.45);
-    --emerald: #22c55e;
-    --amber: #f59e0b;
-    --radius: 20px;
-    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
-  }
+    /* Unified AuraAudio Appearance Themes — synced with Android & Desktop apps */
+    [data-theme="default"][data-mode="light"] {
+      --bg: #faf9f8;
+      --bg-alt: #f2efed;
+      --surface: #ffffff;
+      --surface-elevated: #f5f3f2;
+      --surface-glass: rgba(255, 255, 255, 0.8);
+      --text: #141316;
+      --text-muted: #615f68;
+      --accent: #c92a38;
+      --accent-hover: #b1222f;
+      --accent-ink: #ffffff;
+      --accent-soft: rgba(201, 42, 56, 0.1);
+      --secondary: #c96a2b;
+      --border: rgba(20, 19, 22, 0.09);
+      --border-strong: rgba(20, 19, 22, 0.18);
+      --shadow: 0 24px 60px -24px rgba(20, 19, 22, 0.16);
+      --shadow-sm: 0 10px 26px -14px rgba(20, 19, 22, 0.12);
+    }
 
-  html { scroll-behavior: smooth; background: var(--bg); color: var(--text); font-family: var(--font); }
-  body {
-    background: var(--bg);
-    color: var(--text);
-    overflow-x: hidden;
-    min-height: 100vh;
-    line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
-  }
+    [data-theme="simple_x"][data-mode="dark"] {
+      --bg: #000000;
+      --bg-alt: #0a0a0a;
+      --surface: #111111;
+      --surface-elevated: #1b1b1b;
+      --surface-glass: rgba(17, 17, 17, 0.82);
+      --text: #ffffff;
+      --text-muted: #a0a0a0;
+      --accent: #ffffff;
+      --accent-hover: #e5e5e5;
+      --accent-ink: #000000;
+      --accent-soft: rgba(255, 255, 255, 0.12);
+      --secondary: #d4d4d4;
+      --border: rgba(255, 255, 255, 0.12);
+      --border-strong: rgba(255, 255, 255, 0.24);
+      --radius: 12px;
+      --radius-sm: 10px;
+    }
 
-  /* Ambient soundwave particle canvas */
-  #fx-canvas {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
-    pointer-events: none;
-    opacity: 0.72;
-    transform: translateZ(0);
-    will-change: contents;
-  }
+    [data-theme="simple_x"][data-mode="light"] {
+      --bg: #ffffff;
+      --bg-alt: #f4f4f4;
+      --surface: #ffffff;
+      --surface-elevated: #efefef;
+      --surface-glass: rgba(255, 255, 255, 0.86);
+      --text: #111111;
+      --text-muted: #5c5c5c;
+      --accent: #111111;
+      --accent-hover: #2d2d2d;
+      --accent-ink: #ffffff;
+      --accent-soft: rgba(17, 17, 17, 0.08);
+      --secondary: #444444;
+      --border: rgba(17, 17, 17, 0.12);
+      --border-strong: rgba(17, 17, 17, 0.25);
+      --radius: 12px;
+      --radius-sm: 10px;
+      --shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.12);
+      --shadow-sm: 0 10px 26px -14px rgba(0, 0, 0, 0.08);
+    }
 
-  /* Subtle grain overlay */
-  .grain {
-    position: fixed;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    opacity: 0.035;
-    background-image: radial-gradient(rgba(255,255,255,0.6) 0.5px, transparent 0.5px);
-    background-size: 3px 3px;
-  }
+    [data-theme="glass_morphism"][data-mode="dark"] {
+      --bg: #1e0e12;
+      --bg-alt: #281318;
+      --surface: rgba(56, 28, 34, 0.64);
+      --surface-elevated: rgba(74, 37, 45, 0.72);
+      --surface-glass: rgba(47, 23, 28, 0.62);
+      --text: #faf2f3;
+      --text-muted: #d4bfc3;
+      --accent: #ff9aa8;
+      --accent-hover: #ffb2bd;
+      --accent-ink: #2a1216;
+      --accent-soft: rgba(255, 154, 168, 0.16);
+      --secondary: #b8d7f5;
+      --border: rgba(255, 224, 230, 0.13);
+      --border-strong: rgba(255, 224, 230, 0.24);
+      --radius: 22px;
+      --radius-sm: 15px;
+    }
 
-  /* Top glow line */
-  .top-aura {
-    position: fixed;
-    top: -180px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 1100px;
-    height: 360px;
-    background: radial-gradient(ellipse at center, rgba(229, 9, 20, 0.28), rgba(139, 0, 0, 0.08) 45%, transparent 72%);
-    will-change: transform, opacity;
-    transform: translateZ(0);
-    z-index: 0;
-    pointer-events: none;
-    animation: topPulse 8s ease-in-out infinite alternate;
-  }
-  @keyframes topPulse {
-    0% { opacity: 0.75; transform: translateX(-50%) scale(1); }
-    100% { opacity: 1; transform: translateX(-50%) scale(1.12); }
-  }
+    [data-theme="glass_morphism"][data-mode="light"] {
+      --bg: #f4f0f2;
+      --bg-alt: #ebe6e8;
+      --surface: rgba(255, 255, 255, 0.74);
+      --surface-elevated: rgba(255, 255, 255, 0.9);
+      --surface-glass: rgba(255, 255, 255, 0.72);
+      --text: #1c1b1f;
+      --text-muted: #5f5a60;
+      --accent: #d66d85;
+      --accent-hover: #c55872;
+      --accent-ink: #ffffff;
+      --accent-soft: rgba(214, 109, 133, 0.14);
+      --secondary: #4e90a8;
+      --border: rgba(28, 27, 31, 0.1);
+      --border-strong: rgba(28, 27, 31, 0.2);
+      --radius: 22px;
+      --radius-sm: 15px;
+      --shadow: 0 24px 60px -24px rgba(42, 18, 22, 0.14);
+      --shadow-sm: 0 10px 26px -14px rgba(42, 18, 22, 0.1);
+    }
 
-  .wrap {
-    position: relative;
-    z-index: 2;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 20px;
-  }
+    [data-theme="dotter"][data-mode="dark"] {
+      --bg: #141828;
+      --bg-alt: #0f1320;
+      --surface: #1c2238;
+      --surface-elevated: #262e4b;
+      --surface-glass: rgba(26, 32, 53, 0.84);
+      --text: #f5efe6;
+      --text-muted: #b8bfd6;
+      --accent: #ff6b3d;
+      --accent-hover: #ff825a;
+      --accent-ink: #141828;
+      --accent-soft: rgba(255, 107, 61, 0.18);
+      --secondary: #8ca2e8;
+      --border: rgba(245, 239, 230, 0.16);
+      --border-strong: rgba(245, 239, 230, 0.34);
+      --radius: 8px;
+      --radius-sm: 6px;
+    }
 
-  /* Glass Navbar */
-  header.nav {
-    position: sticky;
-    top: 12px;
-    z-index: 40;
-    max-width: 1160px;
-    margin: 12px auto 0;
-    padding: 10px 16px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    background: rgba(10, 10, 16, 0.86);
-    -webkit-backdrop-filter: blur(10px);
-    transform: translateZ(0);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
-  }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    text-decoration: none;
-    color: var(--text);
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    font-size: 16px;
-    white-space: nowrap;
-  }
-  .brand img {
-    width: 32px;
-    height: 32px;
-    border-radius: 9px;
-    box-shadow: 0 0 18px rgba(229, 9, 20, 0.55);
-  }
-  .brand span.accent { color: var(--crimson-2); }
-  .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 22px;
-  }
-  .nav-links a {
-    color: var(--muted);
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 500;
-    transition: color 0.2s;
-  }
-  .nav-links a:hover { color: var(--text); }
-  .nav-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 8px 16px;
-    border-radius: 999px;
-    background: linear-gradient(135deg, var(--crimson), #b80610);
-    color: #fff;
-    font-size: 12.5px;
-    font-weight: 700;
-    text-decoration: none;
-    box-shadow: 0 6px 22px rgba(229, 9, 20, 0.42);
-    transition: transform 0.2s, box-shadow 0.2s;
-    white-space: nowrap;
-  }
-  .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 10px 28px rgba(229, 9, 20, 0.6); }
+    [data-theme="dotter"][data-mode="light"] {
+      --bg: #f5efe6;
+      --bg-alt: #ece3d5;
+      --surface: #fffbf4;
+      --surface-elevated: #f2eadf;
+      --surface-glass: rgba(255, 251, 244, 0.86);
+      --text: #141828;
+      --text-muted: #4a516b;
+      --accent: #ff6b3d;
+      --accent-hover: #eb582b;
+      --accent-ink: #ffffff;
+      --accent-soft: rgba(255, 107, 61, 0.14);
+      --secondary: #3b528c;
+      --border: rgba(20, 24, 40, 0.16);
+      --border-strong: rgba(20, 24, 40, 0.32);
+      --radius: 8px;
+      --radius-sm: 6px;
+      --shadow: 0 24px 50px -24px rgba(20, 24, 40, 0.18);
+      --shadow-sm: 0 10px 24px -14px rgba(20, 24, 40, 0.12);
+    }
 
-  /* HERO */
-  .hero {
-    position: relative;
-    padding: 58px 0 42px;
-    display: grid;
-    grid-template-columns: 1.08fr 0.92fr;
-    gap: 44px;
-    align-items: center;
-    min-height: 82vh;
-  }
+    [data-theme="mario_theme"][data-mode="dark"] {
+      --bg: #1e1333;
+      --bg-alt: #181028;
+      --surface: #2c1d47;
+      --surface-elevated: #3a275b;
+      --surface-glass: rgba(42, 28, 69, 0.82);
+      --text: #fff8e8;
+      --text-muted: #c9bde0;
+      --accent: #ffb820;
+      --accent-hover: #ffc84d;
+      --accent-ink: #23173a;
+      --accent-soft: rgba(255, 184, 32, 0.16);
+      --secondary: #5cc84a;
+      --border: rgba(255, 248, 232, 0.14);
+      --border-strong: rgba(255, 184, 32, 0.42);
+      --radius: 10px;
+      --radius-sm: 8px;
+    }
 
-  .hero-copy { position: relative; z-index: 3; }
+    [data-theme="mario_theme"][data-mode="light"] {
+      --bg: #dff7f0;
+      --bg-alt: #cef0e6;
+      --surface: #f4fffa;
+      --surface-elevated: #d2f2e8;
+      --surface-glass: rgba(244, 255, 250, 0.84);
+      --text: #23173a;
+      --text-muted: #473566;
+      --accent: #ffb820;
+      --accent-hover: #f0a70c;
+      --accent-ink: #23173a;
+      --accent-soft: rgba(255, 184, 32, 0.24);
+      --secondary: #2e8c20;
+      --border: rgba(35, 23, 58, 0.14);
+      --border-strong: rgba(35, 23, 58, 0.3);
+      --radius: 10px;
+      --radius-sm: 8px;
+      --shadow: 0 24px 50px -24px rgba(35, 23, 58, 0.16);
+      --shadow-sm: 0 10px 24px -14px rgba(35, 23, 58, 0.1);
+    }
 
-  .sync-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 13px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.045);
-    border: 1px solid var(--border-strong);
-    font-size: 12px;
-    font-weight: 600;
-    color: #e4e4e7;
-    margin-bottom: 20px;
-  }
-  .pulse-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--emerald);
-    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
-    animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
-  }
-  @keyframes ping {
-    0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
-    70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
-  }
+    [data-theme="pookie"][data-mode="dark"] {
+      --bg: #231a26;
+      --bg-alt: #1b141e;
+      --surface: #2e2333;
+      --surface-elevated: #3d2e44;
+      --surface-glass: rgba(46, 35, 51, 0.8);
+      --text: #fff2f7;
+      --text-muted: #cbb7c8;
+      --accent: #f7a8c4;
+      --accent-hover: #ffc0d6;
+      --accent-ink: #231a26;
+      --accent-soft: rgba(247, 168, 196, 0.16);
+      --secondary: #c9b6f2;
+      --border: rgba(255, 224, 236, 0.12);
+      --border-strong: rgba(247, 168, 196, 0.3);
+      --radius: 22px;
+      --radius-sm: 15px;
+    }
 
-  h1.hero-title {
-    font-size: clamp(2.45rem, 5.2vw, 4.35rem);
-    line-height: 1.03;
-    letter-spacing: -0.04em;
-    font-weight: 900;
-    margin-bottom: 18px;
-  }
-  h1.hero-title .grad {
-    background: linear-gradient(120deg, #ffffff 0%, #ffd5d8 32%, #ff2e3b 68%, #e50914 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    background-size: 200% auto;
-    animation: textShine 5.5s linear infinite;
-  }
-  @keyframes textShine {
-    0% { background-position: 0% center; }
-    100% { background-position: 200% center; }
-  }
+    [data-theme="pookie"][data-mode="light"] {
+      --bg: #fff2f7;
+      --bg-alt: #fce8f0;
+      --surface: #ffffff;
+      --surface-elevated: #fae4ed;
+      --surface-glass: rgba(255, 255, 255, 0.82);
+      --text: #2c1b29;
+      --text-muted: #6a4e63;
+      --accent: #e36c98;
+      --accent-hover: #d15784;
+      --accent-ink: #ffffff;
+      --accent-soft: rgba(227, 108, 152, 0.14);
+      --secondary: #876cc7;
+      --border: rgba(44, 27, 41, 0.1);
+      --border-strong: rgba(227, 108, 152, 0.3);
+      --radius: 22px;
+      --radius-sm: 15px;
+      --shadow: 0 24px 50px -24px rgba(130, 56, 86, 0.16);
+      --shadow-sm: 0 10px 24px -14px rgba(130, 56, 86, 0.12);
+    }
 
-  .hero-sub {
-    font-size: clamp(1rem, 1.45vw, 1.15rem);
-    color: var(--muted);
-    max-width: 520px;
-    margin-bottom: 28px;
-    line-height: 1.6;
-  }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-  /* Shimmering Primary CTA */
-  .cta-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 14px;
-    margin-bottom: 18px;
-  }
-  .btn-shimmer {
-    position: relative;
-    overflow: hidden;
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    padding: 15px 26px;
-    border-radius: 16px;
-    background: linear-gradient(135deg, #ff1e2c 0%, #e50914 48%, #9e000a 100%);
-    color: #fff;
-    text-decoration: none;
-    font-weight: 800;
-    font-size: 15.5px;
-    letter-spacing: -0.01em;
-    border: 1px solid rgba(255, 160, 165, 0.38);
-    box-shadow:
-      0 14px 36px rgba(229, 9, 20, 0.45),
-      inset 0 1px 0 rgba(255, 255, 255, 0.32);
-    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s;
-    cursor: pointer;
-  }
-  .btn-shimmer::before {
-    content: "";
-    position: absolute;
-    top: -40%;
-    left: -65%;
-    width: 48%;
-    height: 180%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.48), transparent);
-    transform: rotate(22deg);
-    animation: shimmerSweep 3.1s ease-in-out infinite;
-  }
-  @keyframes shimmerSweep {
-    0% { left: -65%; }
-    55%, 100% { left: 135%; }
-  }
-  .btn-shimmer:hover {
-    transform: translateY(-3px) scale(1.015);
-    box-shadow:
-      0 22px 48px rgba(229, 9, 20, 0.65),
-      inset 0 1px 0 rgba(255, 255, 255, 0.48);
-  }
-  .btn-shimmer svg { flex-shrink: 0; position: relative; z-index: 1; }
-  .btn-shimmer span { position: relative; z-index: 1; }
-  .btn-sub {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    padding: 15px 22px;
-    border-radius: 16px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid var(--border-strong);
-    color: var(--text);
-    text-decoration: none;
-    font-weight: 700;
-    font-size: 14.5px;
-    transition: background 0.2s, border-color 0.2s, transform 0.2s;
-  }
-  .btn-sub:hover {
-    background: rgba(255, 255, 255, 0.1);
-    border-color: rgba(255, 255, 255, 0.28);
-    transform: translateY(-2px);
-  }
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
 
-  /* Version & Size Badges */
-  .meta-badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 24px;
-  }
-  .badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 5px 11px;
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.045);
-    border: 1px solid var(--border);
-    font-size: 12px;
-    color: #d4d4d8;
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-  }
-  .badge.crimson {
-    background: rgba(229, 9, 20, 0.12);
-    border-color: rgba(229, 9, 20, 0.32);
-    color: #ff9ba0;
-  }
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+      transition: background-color 0.45s var(--ease), color 0.35s var(--ease);
+      min-height: 100vh;
+    }
 
-  .hero-trust {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 18px;
-    color: var(--subtle);
-    font-size: 12.5px;
-    font-weight: 500;
-  }
-  .hero-trust span { display: inline-flex; align-items: center; gap: 6px; }
-  .hero-trust svg { color: var(--crimson-2); }
+    /* Ambient top wash — subtle, theme-reactive */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(60% 45% at 20% 0%, var(--accent-soft), transparent 70%),
+        radial-gradient(45% 40% at 88% 12%, color-mix(in srgb, var(--secondary) 14%, transparent), transparent 70%);
+      transition: background 0.5s var(--ease);
+    }
 
-  /* 3D Floating Smartphone Stage + Aurora Spotlight */
-  .phone-stage {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 560px;
-    perspective: 1400px;
-  }
+    /* Subtle editorial halftone texture ONLY when Dotter theme is active */
+    [data-theme="dotter"] body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.22;
+      background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
 
-  .aurora-orb {
-    position: absolute;
-    border-radius: 50%;
-    pointer-events: none;
-    will-change: transform;
-    transform: translateZ(0);
-  }
-  .aurora-1 {
-    width: 340px; height: 340px;
-    background: radial-gradient(circle, rgba(229, 9, 20, 0.42) 0%, rgba(229, 9, 20, 0.16) 36%, transparent 72%);
-    top: 8%; left: 12%;
-    animation: orbFloat1 9s ease-in-out infinite alternate;
-  }
-  .aurora-2 {
-    width: 300px; height: 300px;
-    background: radial-gradient(circle, rgba(255, 78, 102, 0.28) 0%, rgba(255, 78, 102, 0.1) 40%, transparent 72%);
-    bottom: 8%; right: 6%;
-    animation: orbFloat2 11s ease-in-out infinite alternate;
-  }
-  .aurora-3 {
-    width: 240px; height: 240px;
-    background: radial-gradient(circle, rgba(168, 85, 247, 0.18) 0%, rgba(168, 85, 247, 0.06) 42%, transparent 74%);
-    top: 32%; right: 16%;
-    animation: orbFloat3 13s ease-in-out infinite alternate;
-  }
-  @keyframes orbFloat1 {
-    0% { transform: translate(0, 0) scale(1); }
-    100% { transform: translate(32px, -24px) scale(1.18); }
-  }
-  @keyframes orbFloat2 {
-    0% { transform: translate(0, 0) scale(1); }
-    100% { transform: translate(-28px, -30px) scale(1.15); }
-  }
-  @keyframes orbFloat3 {
-    0% { transform: translate(0, 0) scale(0.95); }
-    100% { transform: translate(-20px, 28px) scale(1.2); }
-  }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-  /* Orbiting floating micro-chips */
-  .float-chip {
-    position: absolute;
-    z-index: 6;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 9px 13px;
-    border-radius: 14px;
-    background: rgba(14, 14, 20, 0.78);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
-    font-size: 12px;
-    font-weight: 700;
-    color: #fff;
-    pointer-events: none;
-  }
-  .chip-1 { top: 14%; left: -4px; animation: chipBob 4.8s ease-in-out infinite; }
-  .chip-2 { bottom: 18%; right: -6px; animation: chipBob 5.4s ease-in-out infinite 0.9s; }
-  @keyframes chipBob {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-10px); }
-  }
+    img {
+      display: block;
+      max-width: 100%;
+    }
 
-  .phone-float {
-    position: relative;
-    z-index: 4;
-    transform-style: preserve-3d;
-    animation: phoneLevitate 6.2s ease-in-out infinite;
-    will-change: transform;
-  }
-  @keyframes phoneLevitate {
-    0%, 100% { transform: translateY(0px) rotateY(-12deg) rotateX(6deg); }
-    50% { transform: translateY(-18px) rotateY(-7deg) rotateX(9deg); }
-  }
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
 
-  .phone-body {
-    position: relative;
-    width: 286px;
-    height: 582px;
-    border-radius: 46px;
-    padding: 11px;
-    background: linear-gradient(145deg, #2d2d37 0%, #101016 35%, #23232d 70%, #09090d 100%);
-    box-shadow:
-      0 42px 90px rgba(0, 0, 0, 0.8),
-      0 0 60px rgba(229, 9, 20, 0.24),
-      inset 0 1px 1px rgba(255, 255, 255, 0.35),
-      inset 0 -1px 2px rgba(255, 255, 255, 0.12);
-    transform-style: preserve-3d;
-    transition: transform 0.18s ease-out;
-  }
-  .phone-screen {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    border-radius: 36px;
-    overflow: hidden;
-    background:
-      radial-gradient(circle at 50% 24%, rgba(229, 9, 20, 0.42), transparent 56%),
-      linear-gradient(180deg, #160608 0%, #0a0608 42%, #050507 100%);
-    display: flex;
-    flex-direction: column;
-    padding: 16px 16px 14px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-  }
-  .phone-glare {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(125deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.03) 28%, transparent 52%);
-    pointer-events: none;
-    z-index: 5;
-  }
-  .phone-island {
-    width: 84px;
-    height: 22px;
-    background: #000;
-    border-radius: 999px;
-    margin: 0 auto 12px;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    padding-right: 7px;
-    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
-  }
-  .phone-cam {
-    width: 8px; height: 8px; border-radius: 50%;
-    background: radial-gradient(circle, #38bdf8 0%, #0f172a 65%);
-  }
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: min(1180px, 100% - 40px);
+      margin-inline: auto;
+    }
 
-  .app-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 11px;
-    color: rgba(255,255,255,0.7);
-    margin-bottom: 12px;
-  }
-  .app-brand {
-    display: flex; align-items: center; gap: 6px; font-weight: 800; color: #fff; font-size: 12px;
-  }
-  .app-brand img { width: 18px; height: 18px; border-radius: 5px; }
+    /* Sticky Navbar */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--nav-h);
+      background: var(--surface-glass);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.35s var(--ease), border-color 0.35s var(--ease);
+    }
 
-  .album-card {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    border-radius: 22px;
-    background: radial-gradient(circle at 35% 30%, #ff3340 0%, #99000a 48%, #150205 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 14px;
-    overflow: hidden;
-    box-shadow: 0 18px 36px rgba(229, 9, 20, 0.34);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-  }
-  .vinyl-ring {
-    position: absolute;
-    inset: 14px;
-    border-radius: 50%;
-    border: 1px dashed rgba(255, 255, 255, 0.25);
-    animation: spinSlow 14s linear infinite;
-  }
-  .vinyl-ring.paused { animation-play-state: paused; }
-  @keyframes spinSlow { to { transform: rotate(360deg); } }
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
 
-  .album-logo {
-    width: 118px;
-    height: 118px;
-    border-radius: 50%;
-    object-fit: cover;
-    box-shadow: 0 0 36px rgba(0, 0, 0, 0.75);
-    animation: spinSlow 18s linear infinite;
-  }
-  .album-logo.paused { animation-play-state: paused; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
 
-  .track-meta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 10px;
-  }
-  .track-title { font-size: 15px; font-weight: 800; color: #fff; line-height: 1.2; }
-  .track-artist { font-size: 11.5px; color: #b4b4bd; }
-  .eq-mini {
-    display: flex; align-items: flex-end; gap: 3px; height: 18px;
-  }
-  .eq-mini i {
-    display: block; width: 3px; border-radius: 99px;
-    background: linear-gradient(180deg, #ff5f68, #e50914);
-    animation: eqBar 1.1s ease-in-out infinite alternate;
-  }
-  .eq-mini i:nth-child(1) { height: 7px; animation-delay: 0s; }
-  .eq-mini i:nth-child(2) { height: 16px; animation-delay: 0.2s; }
-  .eq-mini i:nth-child(3) { height: 11px; animation-delay: 0.4s; }
-  .eq-mini i:nth-child(4) { height: 15px; animation-delay: 0.1s; }
-  .eq-mini.paused i { animation-play-state: paused; height: 4px !important; }
-  @keyframes eqBar {
-    0% { height: 4px; }
-    100% { height: 18px; }
-  }
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      object-fit: cover;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+    }
 
-  /* Synced lyrics inside phone */
-  .mini-lyrics {
-    background: rgba(255, 255, 255, 0.045);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 14px;
-    padding: 8px 11px;
-    margin-bottom: 12px;
-    height: 62px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 2px;
-    overflow: hidden;
-  }
-  .lyric-line {
-    font-size: 11.5px;
-    color: rgba(255, 255, 255, 0.35);
-    transition: all 0.35s ease;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .lyric-line.active {
-    color: #fff;
-    font-weight: 800;
-    font-size: 12px;
-    text-shadow: 0 0 16px rgba(255, 46, 59, 0.7);
-  }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 0.93rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
 
-  /* Samurai Katana Seek Bar */
-  .katana-wrap { margin-bottom: 10px; }
-  .katana-track {
-    position: relative;
-    height: 4px;
-    border-radius: 99px;
-    background: rgba(255,255,255,0.14);
-    overflow: visible;
-  }
-  .katana-fill {
-    position: relative;
-    height: 100%;
-    width: 42%;
-    border-radius: 99px;
-    background: linear-gradient(90deg, #7f0008, #e50914, #ff6b73);
-    box-shadow: 0 0 12px rgba(229, 9, 20, 0.85);
-    transition: width 0.25s linear;
-  }
-  .katana-fill::after {
-    content: "";
-    position: absolute;
-    right: -5px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 11px; height: 11px;
-    border-radius: 50%;
-    background: #fff;
-    box-shadow: 0 0 12px #ff2e3b, 0 0 4px #fff;
-  }
-  .katana-times {
-    display: flex; justify-content: space-between;
-    font-size: 10.5px; color: var(--subtle);
-    margin-top: 6px;
-    font-variant-numeric: tabular-nums;
-  }
+    .nav-links a {
+      transition: color 0.2s var(--ease);
+    }
 
-  .player-controls {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 18px;
-    margin-top: auto;
-  }
-  .ctrl-btn {
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.1);
-    color: #fff;
-    width: 38px; height: 38px;
-    border-radius: 50%;
-    display: inline-flex; align-items: center; justify-content: center;
-    cursor: pointer;
-    transition: transform 0.18s, background 0.18s;
-  }
-  .ctrl-btn:hover { background: rgba(255,255,255,0.14); transform: scale(1.06); }
-  .ctrl-play {
-    width: 58px; height: 42px;
-    border-radius: 999px;
-    background: linear-gradient(135deg, #ff2e3b, #e50914);
-    border: none;
-    box-shadow: 0 8px 24px rgba(229, 9, 20, 0.55);
-  }
-  .ctrl-play:hover { background: linear-gradient(135deg, #ff4753, #e50914); }
+    .nav-links a:hover {
+      color: var(--text);
+    }
 
-  /* Marquee Ticker */
-  .marquee {
-    position: relative;
-    overflow: hidden;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    background: rgba(255,255,255,0.02);
-    padding: 13px 0;
-    margin: 22px 0 64px;
-    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-  }
-  .marquee-track {
-    display: flex;
-    gap: 36px;
-    width: max-content;
-    animation: marquee 28s linear infinite;
-    will-change: transform;
-  }
-  .marquee-track span {
-    display: inline-flex; align-items: center; gap: 10px;
-    font-size: 13px; font-weight: 700; color: #d4d4d8;
-    letter-spacing: 0.04em; text-transform: uppercase;
-    white-space: nowrap;
-  }
-  .marquee-track span::before {
-    content: "";
-    width: 6px; height: 6px; border-radius: 50%;
-    background: var(--crimson-2);
-    box-shadow: 0 0 10px var(--crimson);
-  }
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
 
-  /* Section Headers */
-  .section { padding: 36px 0 70px; scroll-margin-top: 84px; }
-  footer.footer { scroll-margin-top: 84px; }
-  .sec-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 28px;
-  }
-  .sec-eyebrow {
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--crimson-2);
-    margin-bottom: 6px;
-  }
-  h2.sec-title {
-    font-size: clamp(1.85rem, 3.4vw, 2.75rem);
-    letter-spacing: -0.03em;
-    font-weight: 900;
-    line-height: 1.08;
-  }
-  .sec-desc {
-    color: var(--muted);
-    font-size: 14.5px;
-    max-width: 520px;
-  }
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      transition: transform 0.2s var(--ease), background 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
 
-  /* Filter tabs & Refresh */
-  .dl-toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 22px;
-  }
-  .tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .tab {
-    padding: 8px 15px;
-    border-radius: 999px;
-    background: rgba(255,255,255,0.04);
-    border: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-  .tab:hover { color: #fff; border-color: var(--border-strong); }
-  .tab.active {
-    background: rgba(229, 9, 20, 0.16);
-    border-color: rgba(229, 9, 20, 0.55);
-    color: #fff;
-    box-shadow: 0 0 22px rgba(229, 9, 20, 0.25);
-  }
-  .sync-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 12px;
-    color: var(--muted);
-  }
-  .refresh-btn {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 7px 12px;
-    border-radius: 10px;
-    background: rgba(255,255,255,0.05);
-    border: 1px solid var(--border);
-    color: #e4e4e7;
-    font-size: 12px; font-weight: 600;
-    cursor: pointer;
-    transition: background 0.2s;
-  }
-  .refresh-btn:hover { background: rgba(255,255,255,0.1); }
-  .refresh-btn.spinning svg { animation: spinSlow 0.8s linear infinite; }
+    .icon-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--border-strong);
+    }
 
-  /* Downloads Grid */
-  .dl-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
-    gap: 16px;
-  }
-  .glass-card {
-    position: relative;
-    overflow: hidden;
-    border-radius: var(--radius);
-    background: linear-gradient(155deg, rgba(22, 22, 30, 0.86), rgba(10, 10, 16, 0.92));
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    contain: layout paint;
-    border: 1px solid var(--border);
-    padding: 20px;
-    transition: transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.26s, box-shadow 0.26s;
-  }
-  .glass-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(229, 9, 20, 0.14), transparent 55%);
-    opacity: 0;
-    transition: opacity 0.3s;
-    pointer-events: none;
-  }
-  .glass-card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(229, 9, 20, 0.42);
-    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.52), 0 0 28px rgba(229, 9, 20, 0.12);
-  }
-  .glass-card:hover::before { opacity: 1; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 12px 22px;
+      border-radius: 999px;
+      transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease), background 0.22s var(--ease), border-color 0.22s var(--ease);
+      white-space: nowrap;
+    }
 
-  .dl-card {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-  .dl-card.featured {
-    border-color: rgba(229, 9, 20, 0.42);
-    background: linear-gradient(155deg, rgba(229, 9, 20, 0.12), rgba(14, 14, 20, 0.72) 55%);
-  }
-  .dl-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .os-logo {
-    width: 44px; height: 44px;
-    border-radius: 13px;
-    display: flex; align-items: center; justify-content: center;
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.1);
-    flex-shrink: 0;
-  }
-  .os-logo.android { color: #3ddc84; background: rgba(61,220,132,0.1); border-color: rgba(61,220,132,0.25); }
-  .os-logo.windows { color: #38bdf8; background: rgba(56,189,248,0.1); border-color: rgba(56,189,248,0.25); }
-  .os-logo.macos { color: #f4f4f5; background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); }
-  .os-logo.linux { color: #facc15; background: rgba(250,204,21,0.1); border-color: rgba(250,204,21,0.25); }
-  .os-logo.checksum { color: #a1a1aa; }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      box-shadow: 0 12px 26px -12px color-mix(in srgb, var(--accent) 65%, transparent);
+    }
 
-  .tag-pill {
-    font-size: 11px;
-    font-weight: 700;
-    padding: 4px 9px;
-    border-radius: 999px;
-    background: rgba(255,255,255,0.06);
-    border: 1px solid var(--border);
-    color: #d4d4d8;
-    font-variant-numeric: tabular-nums;
-  }
-  .tag-pill.hot {
-    background: rgba(229, 9, 20, 0.2);
-    border-color: rgba(229, 9, 20, 0.45);
-    color: #ffb3b7;
-  }
-  .dl-title { font-size: 15.5px; font-weight: 800; color: #fff; line-height: 1.25; }
-  .dl-file {
-    font-size: 11.5px;
-    color: var(--subtle);
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    word-break: break-all;
-  }
-  .dl-meta {
-    display: flex; align-items: center; justify-content: space-between;
-    font-size: 12px; color: var(--muted);
-    font-variant-numeric: tabular-nums;
-  }
-  .dl-btn {
-    margin-top: auto;
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    width: 100%;
-    padding: 10px 14px;
-    border-radius: 12px;
-    text-decoration: none;
-    font-size: 13px; font-weight: 700;
-    color: #fff;
-    background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(255,255,255,0.12);
-    transition: background 0.2s, border-color 0.2s, transform 0.2s;
-  }
-  .dl-btn:hover {
-    background: var(--crimson);
-    border-color: var(--crimson-2);
-    transform: translateY(-1px);
-  }
-  .dl-card.featured .dl-btn {
-    background: linear-gradient(135deg, #ff1e2c, #c40812);
-    border-color: rgba(255, 160, 165, 0.35);
-    box-shadow: 0 8px 24px rgba(229, 9, 20, 0.38);
-  }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px -12px color-mix(in srgb, var(--accent) 75%, transparent);
+    }
 
-  /* BENTO GRID */
-  .bento {
-    display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    gap: 16px;
-  }
-  .b-span-7 { grid-column: span 7; }
-  .b-span-5 { grid-column: span 5; }
-  .b-span-4 { grid-column: span 4; }
-  .b-span-8 { grid-column: span 8; }
-  .b-span-6 { grid-column: span 6; }
+    .btn-secondary {
+      background: var(--surface-elevated);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
 
-  .bento-card {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    min-height: 215px;
-    padding: 24px;
-  }
-  .bento-icon {
-    width: 42px; height: 42px;
-    border-radius: 12px;
-    background: rgba(229, 9, 20, 0.14);
-    border: 1px solid rgba(229, 9, 20, 0.32);
-    color: var(--crimson-2);
-    display: flex; align-items: center; justify-content: center;
-  }
-  .bento-card h3 { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
-  .bento-card p { font-size: 13.5px; color: var(--muted); line-height: 1.55; max-width: 460px; }
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      background: var(--surface);
+    }
 
-  /* Bento Live Waveform */
-  .wave-bars {
-    margin-top: auto;
-    display: flex; align-items: flex-end; gap: 5px;
-    height: 54px;
-    padding-top: 8px;
-  }
-  .wave-bars span {
-    flex: 1;
-    border-radius: 99px;
-    background: linear-gradient(180deg, #ff5d66 0%, #e50914 60%, rgba(229,9,20,0.18) 100%);
-    animation: waveDance 1.3s ease-in-out infinite alternate;
-  }
-  @keyframes waveDance {
-    0% { height: 14%; opacity: 0.55; }
-    100% { height: 100%; opacity: 1; }
-  }
+    .btn-sm {
+      padding: 9px 16px;
+      font-size: 0.87rem;
+    }
 
-  /* Bento Connect Pulse */
-  .connect-viz {
-    margin-top: auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-    padding: 16px 0 4px;
-  }
-  .device-node {
-    width: 50px; height: 50px;
-    border-radius: 15px;
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.15);
-    display: flex; align-items: center; justify-content: center;
-    color: #fff;
-  }
-  .signal-line {
-    position: relative;
-    width: 84px; height: 2px;
-    background: rgba(255,255,255,0.14);
-    overflow: hidden;
-    border-radius: 99px;
-  }
-  .signal-line::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    width: 34px;
-    background: linear-gradient(90deg, transparent, #ff2e3b, transparent);
-    animation: signalMove 1.6s linear infinite;
-  }
-  @keyframes signalMove {
-    0% { transform: translateX(-40px); }
-    100% { transform: translateX(90px); }
-  }
+    /* Hero */
+    .hero {
+      padding: clamp(48px, 7vw, 92px) 0 clamp(44px, 6vw, 72px);
+    }
 
-  /* Bento Offline Sword Bar */
-  .sword-demo {
-    margin-top: auto;
-    background: rgba(255,255,255,0.04);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 12px 14px;
-  }
-  .sword-demo-top { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 8px; color: #e4e4e7; font-weight: 600; }
-  .sword-bar { height: 6px; border-radius: 99px; background: rgba(255,255,255,0.1); overflow: hidden; }
-  .sword-bar i {
-    display: block; height: 100%; width: 65%;
-    border-radius: 99px;
-    background: linear-gradient(90deg, #99000a, #ff2e3b, #ff8f95);
-    box-shadow: 0 0 14px rgba(229, 9, 20, 0.8);
-    animation: dlFill 3.2s ease-in-out infinite;
-  }
-  @keyframes dlFill {
-    0% { width: 14%; }
-    70% { width: 96%; }
-    100% { width: 100%; }
-  }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: clamp(32px, 5vw, 68px);
+      align-items: center;
+    }
 
-  /* Bento Interactive EQ */
-  .eq-sliders {
-    margin-top: auto;
-    display: flex; align-items: flex-end; justify-content: space-between; gap: 8px;
-    height: 60px; padding: 6px 4px 0;
-  }
-  .eq-col {
-    flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end;
-  }
-  .eq-track {
-    width: 6px; flex: 1; border-radius: 99px; background: rgba(255,255,255,0.1); position: relative; overflow: hidden;
-  }
-  .eq-fill {
-    position: absolute; bottom: 0; left: 0; right: 0; border-radius: 99px;
-    background: linear-gradient(180deg, #ff6b73, #e50914);
-    animation: eqPulse 2s ease-in-out infinite alternate;
-  }
-  .eq-col small { font-size: 10px; color: var(--subtle); font-weight: 600; }
-  @keyframes eqPulse {
-    0% { height: 28%; }
-    100% { height: var(--h, 80%); }
-  }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
 
-  /* Footer & Support */
-  footer.footer {
-    border-top: 1px solid var(--border);
-    background: linear-gradient(180deg, rgba(10,10,15,0.2), rgba(10,10,15,0.92));
-    padding: 52px 0 36px;
-    margin-top: 24px;
-  }
-  .support-banner {
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: 24px;
-    align-items: center;
-    padding: 28px;
-    border-radius: 26px;
-    background: linear-gradient(135deg, rgba(229, 9, 20, 0.14), rgba(16, 16, 24, 0.85) 55%);
-    border: 1px solid rgba(229, 9, 20, 0.34);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    margin-bottom: 40px;
-  }
-  .support-actions {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .upi-box {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 12px 14px;
-    border-radius: 14px;
-    background: rgba(0, 0, 0, 0.45);
-    border: 1px solid var(--border-strong);
-  }
-  .upi-id {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 14px;
-    font-weight: 700;
-    color: #fff;
-  }
-  .copy-btn {
-    padding: 7px 12px;
-    border-radius: 10px;
-    background: rgba(255,255,255,0.1);
-    border: 1px solid var(--border-strong);
-    color: #fff;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background 0.2s;
-    white-space: nowrap;
-  }
-  .copy-btn:hover { background: var(--crimson); border-color: var(--crimson-2); }
-  .social-row {
-    display: flex; flex-wrap: wrap; gap: 10px;
-  }
-  .social-btn {
-    flex: 1;
-    min-width: 140px;
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    padding: 11px 14px;
-    border-radius: 13px;
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 700;
-    transition: transform 0.2s, filter 0.2s;
-  }
-  .social-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
-  .btn-bmac { background: #ffdd00; color: #0b0b0f; }
-  .btn-insta { background: linear-gradient(135deg, #f58529, #dd2a7b 55%, #8134af); color: #fff; }
-  .btn-upi { background: linear-gradient(135deg, #22c55e, #15803d); color: #fff; }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.55rem, 5.4vw, 4.35rem);
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
 
-  .footer-bottom {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding-top: 22px;
-    border-top: 1px solid var(--border);
-    font-size: 12.5px;
-    color: var(--subtle);
-  }
-  .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
-  .footer-links a { color: var(--muted); text-decoration: none; font-weight: 600; transition: color 0.2s; }
-  .footer-links a:hover { color: #fff; }
+    .hero-lead {
+      font-size: clamp(1.03rem, 1.45vw, 1.18rem);
+      color: var(--text-muted);
+      max-width: 52ch;
+      margin-bottom: 28px;
+    }
 
-  /* Toast */
-  #toast {
-    position: fixed;
-    bottom: 24px;
-    left: 50%;
-    transform: translateX(-50%) translateY(90px);
-    padding: 11px 18px;
-    border-radius: 999px;
-    background: rgba(15, 15, 22, 0.94);
-    border: 1px solid rgba(34, 197, 94, 0.5);
-    color: #fff;
-    font-size: 13px;
-    font-weight: 700;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
-    z-index: 100;
-    opacity: 0;
-    transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-    pointer-events: none;
-  }
-  #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
 
-  /* Scroll-triggered reveal animations */
-  .reveal {
-    opacity: 0;
-    transform: translateY(28px) scale(0.985);
-    transition: opacity 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  .reveal.in { opacity: 1; transform: translateY(0) scale(1); }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-family: var(--font-mono);
+      font-size: 0.79rem;
+      color: var(--text-muted);
+    }
 
-  /* Responsive */
-  @media (max-width: 960px) {
-    .hero { grid-template-columns: 1fr; text-align: center; padding-top: 38px; gap: 36px; }
-    .hero-sub { margin-left: auto; margin-right: auto; }
-    .cta-row, .meta-badges, .hero-trust { justify-content: center; }
-    .b-span-7, .b-span-5, .b-span-8, .b-span-4, .b-span-6 { grid-column: span 12; }
-    .support-banner { grid-template-columns: 1fr; }
-    .chip-1 { left: 4%; top: 4%; }
-    .chip-2 { right: 4%; bottom: 4%; }
-  }
-  @media (max-width: 640px) {
-    .nav-links { display: none; }
-    header.nav { border-radius: 18px; }
-    .phone-stage { min-height: 520px; }
-    .phone-body { width: 266px; height: 540px; }
-    .float-chip { display: none; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
-  }
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
 
-  /* Mobile & Desktop Polish */
-  html, body { overflow-x: clip; max-width: 100%; }
-  .hero > *, .bento > *, .dl-grid > *, .support-banner > * { min-width: 0; }
-  .tabs::-webkit-scrollbar { display: none; }
-  .tabs { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-  a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    /* Interactive Dual Device Showcase */
+    .stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
 
-  @media (hover: none) {
-    .glass-card:hover { transform: none; box-shadow: none; }
-    .glass-card:hover::before { opacity: 0; }
-    .btn-shimmer:hover, .btn-sub:hover, .dl-btn:hover, .social-btn:hover { transform: none; }
-  }
+    .device-switch {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
 
-  @media (min-width: 1280px) {
-    .wrap { max-width: 1240px; padding: 0 28px; }
-    .dl-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  }
+    .device-tab {
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: background 0.25s var(--ease), color 0.25s var(--ease);
+    }
 
-  @media (max-width: 640px) {
-    .wrap { padding: 0 14px; }
-    header.nav { margin: 8px 10px 0; padding: 9px 12px; top: 8px; }
-    .hero { padding: 26px 0 32px; min-height: auto; gap: 28px; }
-    .hero-sub { font-size: 0.95rem; margin-bottom: 22px; }
-    .cta-row { flex-direction: column; align-items: stretch; gap: 10px; }
-    .btn-shimmer, .btn-sub { width: 100%; justify-content: center; min-height: 50px; padding: 13px 20px; }
-    .meta-badges { gap: 7px; }
-    .badge { font-size: 11.5px; padding: 5px 9px; }
-    .hero-trust { gap: 10px 14px; font-size: 12px; }
-    .dl-toolbar { flex-direction: column; align-items: stretch; gap: 10px; }
-    .tabs { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; width: 100%; }
-    .tab { flex: 0 0 auto; white-space: nowrap; min-height: 38px; }
-    .sync-status { justify-content: space-between; width: 100%; flex-wrap: wrap; }
-    .dl-grid { grid-template-columns: 1fr; gap: 12px; }
-    .dl-btn { min-height: 44px; }
-    .bento-card { padding: 18px; min-height: auto; }
-    .support-banner { padding: 20px 16px; }
-    .upi-box { flex-direction: column; align-items: stretch; gap: 10px; text-align: center; }
-    .copy-btn { width: 100%; min-height: 40px; }
-    .social-row { flex-direction: column; }
-    .social-btn { width: 100%; min-height: 44px; }
-    .footer { padding: 36px 0 calc(28px + env(safe-area-inset-bottom)); }
-    .footer-bottom { flex-direction: column; align-items: flex-start; gap: 12px; }
-    .phone-stage { min-height: 480px; }
-    .phone-body { width: 256px; height: 520px; }
-    .album-logo { width: 102px; height: 102px; }
-  }
+    .device-tab.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
 
+    .player-stage {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) + 6px);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      transition: background 0.4s var(--ease), border-radius 0.4s var(--ease), border-color 0.35s var(--ease), transform 0.35s var(--ease);
+    }
 
-  /* Android New vs Old Modal Popup */
-  .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 90;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-    background: rgba(3, 3, 6, 0.72);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.24s ease, visibility 0.24s ease;
-  }
-  .modal-backdrop[hidden] { display: none; }
-  .modal-backdrop.open { opacity: 1; visibility: visible; }
-  .modal-box {
-    position: relative;
-    width: 100%;
-    max-width: 560px;
-    border-radius: 26px;
-    padding: 24px;
-    background: linear-gradient(155deg, rgba(22, 10, 14, 0.96), rgba(10, 10, 16, 0.98) 58%);
-    border: 1px solid rgba(229, 9, 20, 0.38);
-    box-shadow: 0 32px 90px rgba(0, 0, 0, 0.85), 0 0 50px rgba(229, 9, 20, 0.2);
-    transform: translateY(18px) scale(0.95);
-    transition: transform 0.28s cubic-bezier(0.2, 0.85, 0.25, 1.15);
-  }
-  .modal-backdrop.open .modal-box { transform: translateY(0) scale(1); }
-  .modal-head {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 18px;
-  }
-  .modal-title { font-size: 20px; font-weight: 900; letter-spacing: -0.02em; color: #fff; }
-  .modal-sub { font-size: 13px; color: var(--muted); margin-top: 3px; }
-  .modal-close {
-    width: 34px; height: 34px; flex-shrink: 0;
-    border-radius: 50%;
-    border: 1px solid var(--border-strong);
-    background: rgba(255,255,255,0.06);
-    color: #fff;
-    display: inline-flex; align-items: center; justify-content: center;
-    cursor: pointer;
-    transition: background 0.2s, transform 0.2s;
-  }
-  .modal-close:hover { background: rgba(229, 9, 20, 0.25); transform: rotate(90deg); }
-  .apk-choices {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-  .apk-choice {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding: 16px;
-    border-radius: 18px;
-    text-decoration: none;
-    color: #fff;
-    background: rgba(255,255,255,0.04);
-    border: 1px solid var(--border-strong);
-    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s, background 0.2s;
-  }
-  .apk-choice:hover {
-    transform: translateY(-3px);
-    border-color: rgba(229, 9, 20, 0.55);
-    background: rgba(255,255,255,0.07);
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5), 0 0 22px rgba(229, 9, 20, 0.18);
-  }
-  .apk-choice.new {
-    background: linear-gradient(155deg, rgba(229, 9, 20, 0.18), rgba(18, 18, 26, 0.85) 65%);
-    border-color: rgba(229, 9, 20, 0.5);
-  }
-  .apk-choice-top {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  }
-  .apk-choice h4 { font-size: 16px; font-weight: 800; line-height: 1.2; }
-  .apk-choice p { font-size: 12px; color: var(--muted); line-height: 1.45; }
-  .apk-choice-meta {
-    font-size: 11.5px; color: #d4d4d8; font-weight: 600;
-    font-variant-numeric: tabular-nums;
-    margin-top: auto;
-  }
-  .apk-choice-cta {
-    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-    padding: 10px 12px;
-    border-radius: 12px;
-    font-size: 12.5px;
-    font-weight: 800;
-    background: rgba(255,255,255,0.1);
-    color: #fff;
-  }
-  .apk-choice.new .apk-choice-cta {
-    background: linear-gradient(135deg, #ff1e2c, #c40812);
-    box-shadow: 0 8px 20px rgba(229, 9, 20, 0.4);
-  }
-  .modal-hint {
-    margin-top: 14px;
-    font-size: 12px;
-    color: var(--subtle);
-    text-align: center;
-  }
-  @media (max-width: 560px) {
-    .modal-box { padding: 20px 16px; border-radius: 22px; }
-    .apk-choices { grid-template-columns: 1fr; }
-    .apk-choice-cta { min-height: 44px; }
-  }
+    .player-stage:hover {
+      transform: translateY(-3px);
+    }
 
-</style>
+    .window-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .window-dots i {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      display: block;
+      background: var(--border-strong);
+    }
+
+    .window-title {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .preview-layout {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr);
+      gap: 18px;
+      align-items: center;
+    }
+
+    .player-stage.mode-android .preview-layout {
+      grid-template-columns: 1fr;
+      text-align: center;
+      max-width: 310px;
+      margin-inline: auto;
+      padding: 8px 6px 4px;
+    }
+
+    .cover-art {
+      width: 112px;
+      height: 112px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--accent), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.45);
+      transition: border-radius 0.4s var(--ease), background 0.45s var(--ease);
+    }
+
+    .player-stage.mode-android .cover-art {
+      width: 164px;
+      height: 164px;
+      margin-inline: auto;
+    }
+
+    .cover-art img {
+      width: 62%;
+      height: 62%;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35));
+    }
+
+    .eq-bars {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 16px;
+    }
+
+    .eq-bars span {
+      width: 3px;
+      border-radius: 99px;
+      background: #ffffff;
+      height: 4px;
+      transition: height 0.2s ease;
+    }
+
+    .is-playing .eq-bars span:nth-child(1) { animation: eq 0.78s ease-in-out infinite; }
+    .is-playing .eq-bars span:nth-child(2) { animation: eq 0.56s ease-in-out infinite 0.14s; }
+    .is-playing .eq-bars span:nth-child(3) { animation: eq 0.9s ease-in-out infinite 0.22s; }
+    .is-playing .eq-bars span:nth-child(4) { animation: eq 0.65s ease-in-out infinite 0.08s; }
+
+    @keyframes eq {
+      0%, 100% { height: 4px; }
+      50% { height: 15px; }
+    }
+
+    .track-meta h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 3px;
+    }
+
+    .track-meta p {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .lyrics-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      margin-top: 16px;
+      display: grid;
+      gap: 5px;
+    }
+
+    .lyric-line {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      opacity: 0.55;
+      transition: opacity 0.3s var(--ease), color 0.3s var(--ease), transform 0.3s var(--ease);
+    }
+
+    .lyric-line.active {
+      color: var(--text);
+      opacity: 1;
+      font-weight: 600;
+      transform: translateX(3px);
+    }
+
+    .seek-row {
+      margin-top: 14px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .seek-track {
+      height: 5px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .seek-fill {
+      height: 100%;
+      width: 38%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width 0.25s linear, background 0.35s var(--ease);
+    }
+
+    .seek-times {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .controls-row {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .ctrl-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      transition: transform 0.2s var(--ease), background 0.2s var(--ease);
+    }
+
+    .ctrl-btn:hover {
+      transform: scale(1.06);
+    }
+
+    .ctrl-btn.play {
+      width: 48px;
+      height: 48px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: transparent;
+    }
+
+    /* Sections */
+    .section {
+      padding: clamp(52px, 6.5vw, 84px) 0;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .sec-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .sec-head p {
+      color: var(--text-muted);
+      max-width: 56ch;
+      font-size: 0.99rem;
+    }
+
+    /* Theme Studio Strip */
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 14px;
+    }
+
+    .theme-card {
+      text-align: left;
+      padding: 16px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .theme-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .theme-card.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent), var(--shadow-sm);
+    }
+
+    .swatches {
+      display: flex;
+      gap: 6px;
+    }
+
+    .swatches i {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(128, 128, 128, 0.26);
+      display: block;
+    }
+
+    .theme-card strong {
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      display: block;
+    }
+
+    .theme-card span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    /* Downloads Hub */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .tab {
+      padding: 9px 17px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      transition: all 0.22s var(--ease);
+    }
+
+    .tab:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .tab.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    .dl-group-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 26px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dl-group-title small {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .dl-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 16px;
+    }
+
+    .dl-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      backdrop-filter: blur(14px);
+      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+    }
+
+    .dl-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .dl-card.featured {
+      border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+    }
+
+    .dl-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .dl-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-xs);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent-soft);
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .dl-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--surface-elevated);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .dl-tag.rec {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: transparent;
+    }
+
+    .dl-card h4 {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      margin: 12px 0 5px;
+      letter-spacing: -0.015em;
+    }
+
+    .dl-card p {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .dl-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .dl-btn {
+      width: 100%;
+    }
+
+    .sync-bar {
+      margin-top: 22px;
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .sync-bar a {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Feature Highlights */
+    .feat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease);
+    }
+
+    .feat-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .feat-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .feat-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      margin-bottom: 6px;
+    }
+
+    .feat-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Support Section */
+    .support-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .support-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+    }
+
+    .support-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .support-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .qr-thumb {
+      width: 68px;
+      height: 68px;
+      border-radius: var(--radius-xs);
+      background: #ffffff;
+      padding: 5px;
+      object-fit: contain;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+
+    .support-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .support-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      margin-bottom: 3px;
+    }
+
+    .support-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .upi-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-xs);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+    }
+
+    .support-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .support-actions .btn {
+      flex: 1 1 120px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 42px;
+      margin-top: 28px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .foot-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .foot-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .foot-links a:hover {
+      color: var(--text);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--text);
+      color: var(--bg);
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+      z-index: 200;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+      .preview-layout {
+        grid-template-columns: 88px minmax(0, 1fr);
+      }
+      .cover-art {
+        width: 88px;
+        height: 88px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .wrap {
+        width: calc(100% - 28px);
+      }
+      .hero-cta .btn {
+        width: 100%;
+      }
+      .nav-cta-text {
+        display: none;
+      }
+    }
+  </style>
 </head>
 <body>
 
-<canvas id="fx-canvas" aria-hidden="true"></canvas>
-<div class="grain" aria-hidden="true"></div>
-<div class="top-aura" aria-hidden="true"></div>
-
-<!-- NAVBAR -->
-<header class="nav" role="banner">
-  <a href="#top" class="brand">
-    <img id="nav-logo" alt="AuraAudio Logo" src="assets/logo.png" />
-    <span>Spotty<span class="accent">flixxa</span></span>
-  </a>
-  <nav class="nav-links" aria-label="Primary">
-    <a href="#downloads">Downloads</a>
-    <a href="#features">Features</a>
-    <a href="#support">Support</a>
-  </nav>
-  <a href="#downloads" class="nav-cta">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-    Get App
-  </a>
-</header>
-
-<main id="top" class="wrap">
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-copy">
-      <div class="sync-pill">
-        <span class="pulse-dot" id="hero-dot"></span>
-        <span id="hero-sync-text">Auto-Synced with GitHub Releases</span>
-      </div>
-
-      <h1 class="hero-title">
-        Music Without<br/>
-        <span class="grad">Limits or Ads.</span>
-      </h1>
-
-      <p class="hero-sub">
-        Stream freely with real-time synced lyrics, offline downloads, a built-in DSP equalizer, and blazing-fast native Go desktop apps — all <strong>one-click downloadable</strong> and automatically updated straight from GitHub.
-      </p>
-
-      <div class="cta-row">
-        <a id="hero-apk-btn" href="https://github.com/ranjitrai77/auraaudio-releases/releases/download/v1.4.27/AuraAudio-Android14%2B-arm64.apk" class="btn-shimmer" download>
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M17.523 15.341a.75.75 0 1 1-.001-1.5.75.75 0 0 1 .001 1.5m-11.046 0a.75.75 0 1 1-.001-1.5.75.75 0 0 1 .001 1.5M17.9 10.22l1.49-2.58a.31.31 0 0 0-.114-.425.31.31 0 0 0-.425.114l-1.509 2.613A9.04 9.04 0 0 0 12 8.27c-1.922 0-3.7.599-5.342 1.672L5.149 7.329a.31.31 0 0 0-.425-.114.31.31 0 0 0-.114.425l1.49 2.58C3.52 11.61 1.75 14.12 1.5 17.07h21c-.25-2.95-2.02-5.46-4.6-6.85"/></svg>
-          <span>Download APK</span>
-        </a>
-        <a id="hero-win-btn" href="https://github.com/ranjitrai77/auraaudio-releases/releases/download/v1.1.9/AuraAudio-1.1.9-windows-amd64-setup.exe" class="btn-sub" download>
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M2 4.5 10.2 3.4v7.9H2V4.5zm9.3-1.2L22 2v9.3H11.3V3.3zM2 12.6h8.2v7.9L2 19.4v-6.8zm9.3 0H22V22l-10.7-1.3v-8.1z"/></svg>
-          <span>Windows EXE</span>
-        </a>
-      </div>
-
-      <div class="meta-badges">
-        <span class="badge crimson" id="hero-apk-ver">Android v1.4.27</span>
-        <span class="badge" id="hero-apk-size">99.6 MB · ARM64</span>
-        <span class="badge" id="hero-desk-ver">Desktop v1.1.9</span>
-        <span class="badge">GPL-3.0 · Free Forever</span>
-      </div>
-
-      <div class="hero-trust">
-        <span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-          No Ads, No Tracking
-        </span>
-        <span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-          Android 14+ &amp; Older 32-bit
-        </span>
-        <span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-          Win · Mac · Linux
-        </span>
-      </div>
-    </div>
-
-    <!-- 3D FLOATING SMARTPHONE MOCKUP -->
-    <div class="phone-stage" id="phone-stage">
-      <div class="aurora-orb aurora-1"></div>
-      <div class="aurora-orb aurora-2"></div>
-      <div class="aurora-orb aurora-3"></div>
-
-      <div class="float-chip chip-1">
-        <span style="width:9px;height:9px;border-radius:50%;background:#3ddc84;box-shadow:0 0 10px #3ddc84;"></span>
-        Live Synced Lyrics
-      </div>
-      <div class="float-chip chip-2">
-        <span style="color:#ff2e3b;">⚡</span>
-        DSP Engine Active
-      </div>
-
-      <div class="phone-float" id="phone-float">
-        <div class="phone-body" id="phone-body">
-          <div class="phone-screen">
-            <div class="phone-glare"></div>
-            <div class="phone-island"><div class="phone-cam"></div></div>
-
-            <div class="app-top">
-              <div class="app-brand">
-                <img id="phone-brand-logo" alt="" src="" />
-                <span>AuraAudio</span>
-              </div>
-              <span style="font-size:10px;padding:2px 7px;border-radius:99px;background:rgba(229,9,20,0.22);color:#ff9ba0;font-weight:700;">HI-RES</span>
-            </div>
-
-            <div class="album-card">
-              <div class="vinyl-ring" id="vinyl-ring"></div>
-              <img class="album-logo" id="album-logo" alt="AuraAudio Now Playing" src="" />
-            </div>
-
-            <div class="track-meta">
-              <div>
-                <div class="track-title">Midnight Crimson</div>
-                <div class="track-artist">AuraAudio · Hi-Fi Mix</div>
-              </div>
-              <div class="eq-mini" id="phone-eq">
-                <i></i><i></i><i></i><i></i>
-              </div>
-            </div>
-
-            <div class="mini-lyrics" id="mini-lyrics">
-              <div class="lyric-line" data-i="0">Turn up the bass, let the night unfold</div>
-              <div class="lyric-line active" data-i="1">Crimson echoes in the obsidian glow</div>
-              <div class="lyric-line" data-i="2">Zero ads, just pure soundwaves flow</div>
-            </div>
-
-            <div class="katana-wrap">
-              <div class="katana-track">
-                <div class="katana-fill" id="katana-fill"></div>
-              </div>
-              <div class="katana-times">
-                <span id="time-now">1:24</span>
-                <span>3:48</span>
-              </div>
-            </div>
-
-            <div class="player-controls">
-              <button class="ctrl-btn" id="prev-btn" aria-label="Previous track">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
-              </button>
-              <button class="ctrl-btn ctrl-play" id="play-btn" aria-label="Play or Pause">
-                <svg id="play-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
-              </button>
-              <button class="ctrl-btn" id="next-btn" aria-label="Next track">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zm-10 0v12l8.5-6z"/></svg>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<!-- MARQUEE -->
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track">
-    <span>Ad-Free Streaming</span>
-    <span>Real-Time Synced Lyrics</span>
-    <span>Offline Downloads</span>
-    <span>Samurai Katana Seek Bar</span>
-    <span>Cross-Device Connect</span>
-    <span>Native Go Desktop</span>
-    <span>Zero Electron Overhead</span>
-    <span>Auto-Updated From GitHub</span>
-    <span>Ad-Free Streaming</span>
-    <span>Real-Time Synced Lyrics</span>
-    <span>Offline Downloads</span>
-    <span>Samurai Katana Seek Bar</span>
-    <span>Cross-Device Connect</span>
-    <span>Native Go Desktop</span>
-    <span>Zero Electron Overhead</span>
-    <span>Auto-Updated From GitHub</span>
-  </div>
-</div>
-
-<div class="wrap">
-  <!-- DOWNLOADS HUB -->
-  <section id="downloads" class="section reveal">
-    <div class="sec-head">
-      <div>
-        <div class="sec-eyebrow">One-Click Downloads</div>
-        <h2 class="sec-title">Every Platform. Every Build.</h2>
-      </div>
-      <p class="sec-desc">
-        Directly pulled from GitHub Releases in real time. Whenever you publish a new APK, EXE, DMG, or Linux package, it shows up here instantly.
-      </p>
-    </div>
-
-    <div class="dl-toolbar">
-      <div class="tabs" role="tablist" aria-label="Platform filter">
-        <button class="tab active" data-filter="all">All Builds</button>
-        <button class="tab" data-filter="android">Android (APK)</button>
-        <button class="tab" data-filter="windows">Windows (EXE/ZIP)</button>
-        <button class="tab" data-filter="macos">macOS (DMG)</button>
-        <button class="tab" data-filter="linux">Linux</button>
-      </div>
-      <div class="sync-status">
-        <span class="pulse-dot" id="dl-dot" style="width:7px;height:7px;"></span>
-        <span id="dl-status-text">Checking GitHub Releases…</span>
-        <button class="refresh-btn" id="refresh-btn" type="button">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
-          Refresh
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a href="#top" class="brand">
+        <img src="assets/logo-sm.webp" alt="AuraAudio logo" width="34" height="34" />
+        <span>AuraAudio</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#themes">Themes</a>
+        <a href="#downloads">Downloads</a>
+        <a href="#features">Features</a>
+        <a href="#support">Support</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="mode-toggle" class="icon-btn" type="button" title="Toggle Dark / Light mode" aria-label="Toggle Dark or Light mode">
+          <svg id="mode-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
         </button>
-      </div>
-    </div>
-
-    <div class="dl-grid" id="dl-grid"></div>
-  </section>
-
-  <!-- BENTO FEATURES -->
-  <section id="features" class="section">
-    <div class="sec-head reveal">
-      <div>
-        <div class="sec-eyebrow">Built Different</div>
-        <h2 class="sec-title">Engineered for Pure Sound.</h2>
-      </div>
-      <p class="sec-desc">
-        Every detail crafted for obsidian dark screens, silky animations, and uninterrupted playback across mobile and desktop.
-      </p>
-    </div>
-
-    <div class="bento">
-      <!-- 1 -->
-      <article class="glass-card bento-card b-span-7 reveal">
-        <div class="bento-icon">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-        </div>
-        <h3>Ad-Free Streaming &amp; Background Playback</h3>
-        <p>Zero interruptions, zero pop-ups, instant high-quality playback that keeps going with your screen off or while multitasking.</p>
-        <div class="wave-bars" id="bento-wave"></div>
-      </article>
-
-      <!-- 2 -->
-      <article class="glass-card bento-card b-span-5 reveal">
-        <div class="bento-icon">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h16M4 12h10M4 18h14"/></svg>
-        </div>
-        <h3>Real-Time Synced Lyrics</h3>
-        <p>Word-and-line synchronized lyrics with glowing highlights, crimson backdrop mode, and snappy timing that keeps up with every beat.</p>
-        <div class="mini-lyrics" style="margin-top:auto;height:auto;padding:12px 14px;">
-          <div class="lyric-line">Feel the rhythm rise in the dark…</div>
-          <div class="lyric-line active">AuraAudio hits every single note</div>
-          <div class="lyric-line">No interruptions, just pure vibe</div>
-        </div>
-      </article>
-
-      <!-- 3 -->
-      <article class="glass-card bento-card b-span-4 reveal">
-        <div class="bento-icon">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        </div>
-        <h3>Offline Downloads</h3>
-        <p>Save your favorites locally with the signature crimson Samurai download indicator and play anywhere without mobile data.</p>
-        <div class="sword-demo">
-          <div class="sword-demo-top"><span>Saving lossless cache…</span><span>92%</span></div>
-          <div class="sword-bar"><i></i></div>
-        </div>
-      </article>
-
-      <!-- 4 -->
-      <article class="glass-card bento-card b-span-4 reveal">
-        <div class="bento-icon">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg>
-        </div>
-        <h3>Audio DSP &amp; Equalizer</h3>
-        <p>Fine-tune punchy bass, crisp vocals, and spatial clarity right inside the player with the built-in DSP engine.</p>
-        <div class="eq-sliders">
-          <div class="eq-col"><div class="eq-track"><div class="eq-fill" style="--h:88%;animation-delay:0s;"></div></div><small>60</small></div>
-          <div class="eq-col"><div class="eq-track"><div class="eq-fill" style="--h:68%;animation-delay:0.25s;"></div></div><small>230</small></div>
-          <div class="eq-col"><div class="eq-track"><div class="eq-fill" style="--h:54%;animation-delay:0.5s;"></div></div><small>910</small></div>
-          <div class="eq-col"><div class="eq-track"><div class="eq-fill" style="--h:76%;animation-delay:0.15s;"></div></div><small>3k</small></div>
-          <div class="eq-col"><div class="eq-track"><div class="eq-fill" style="--h:92%;animation-delay:0.4s;"></div></div><small>14k</small></div>
-        </div>
-      </article>
-
-      <!-- 5 -->
-      <article class="glass-card bento-card b-span-4 reveal">
-        <div class="bento-icon">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-        </div>
-        <h3>AuraAudio Connect</h3>
-        <p>Seamlessly link Android and your native Go Desktop app (zero Electron overhead) for smooth cross-device listening.</p>
-        <div class="connect-viz">
-          <div class="device-node" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="3"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-          </div>
-          <div class="signal-line"></div>
-          <div class="device-node" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/></svg>
-          </div>
-        </div>
-      </article>
-
-      <!-- 6 -->
-      <article class="glass-card bento-card b-span-6 reveal">
-        <div class="bento-icon">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-        </div>
-        <h3>Native Go Desktop — Zero Electron</h3>
-        <p>Built in Go with hardware-accelerated rendering and bundled <code style="color:#ff9ba0;">ffmpeg</code>, <code style="color:#ff9ba0;">yt-dlp</code>, and <code style="color:#ff9ba0;">QuickJS</code>. Fast startup, tiny footprint (~29 MB Windows installer).</p>
-      </article>
-
-      <!-- 7 -->
-      <article class="glass-card bento-card b-span-6 reveal">
-        <div class="bento-icon">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        </div>
-        <h3>Auto-Synced Releases &amp; Open Source</h3>
-        <p>Every Android and Desktop build comes directly from GitHub Releases under the GPL-3.0 license — always up to date with one-click downloads.</p>
-      </article>
-    </div>
-  </section>
-</div>
-
-<!-- FOOTER / CONTACT & SUPPORT -->
-<footer id="support" class="footer">
-  <div class="wrap">
-    <div class="support-banner reveal">
-      <div>
-        <div class="sec-eyebrow">Support &amp; Contact</div>
-        <h2 class="sec-title" style="font-size:clamp(1.6rem,2.8vw,2.2rem);margin-bottom:10px;">
-          Love AuraAudio? Fuel the Next Update.
-        </h2>
-        <p class="sec-desc">
-          AuraAudio is free and ad-free. Support development via UPI, Buy Me a Coffee, or connect on Instagram &amp; GitHub.
-        </p>
-      </div>
-
-      <div class="support-actions">
-        <div class="upi-box">
-          <div>
-            <div style="font-size:10.5px;color:#a1a1aa;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;">UPI ID (India)</div>
-            <div class="upi-id" id="upi-text">trexix07@ptyes</div>
-          </div>
-          <button type="button" class="copy-btn" id="copy-upi-btn">Copy UPI</button>
-        </div>
-
-        <div class="social-row">
-          <a href="upi://pay?pa=trexix07@ptyes&pn=AuraAudio&cu=INR" class="social-btn btn-upi">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-            Pay via UPI
-          </a>
-          <a href="https://buymeacoffee.com/satyamsolo" target="_blank" rel="noopener" class="social-btn btn-bmac">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 7h14v7a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V7zm14 2h1a3 3 0 0 1 0 6h-1V9zM5 4h12v2H5V4z"/></svg>
-            Buy Me a Coffee
-          </a>
-          <a href="https://instagram.com/rai_satyam7" target="_blank" rel="noopener" class="social-btn btn-insta">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1"/></svg>
-            @rai_satyam7
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <div style="display:flex;align-items:center;gap:10px;">
-        <img id="footer-logo" alt="AuraAudio" style="width:26px;height:26px;border-radius:7px;" src="" />
-        <span><strong style="color:#fff;">AuraAudio</strong> · Distributed under GPL-3.0 · Crafted by <a href="https://github.com/ranjitrai77" target="_blank" rel="noopener" style="color:#ff8a90;text-decoration:none;">@ranjitrai77</a></span>
-      </div>
-      <div class="footer-links">
-        <a href="https://github.com/ranjitrai77/aura-music-download" target="_blank" rel="noopener">Android Repo</a>
-        <a href="https://github.com/ranjitrai77/aura-music-download" target="_blank" rel="noopener">Desktop Repo</a>
-        <a href="https://instagram.com/rai_satyam7" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://buymeacoffee.com/satyamsolo" target="_blank" rel="noopener">Buy Me a Coffee</a>
-      </div>
-    </div>
-  </div>
-</footer>
-
-
-<!-- ANDROID VERSION PICKER MODAL -->
-<div class="modal-backdrop" id="apk-modal" role="dialog" aria-modal="true" aria-labelledby="apk-modal-title" hidden>
-  <div class="modal-box">
-    <div class="modal-head">
-      <div>
-        <div class="sec-eyebrow" style="margin-bottom:4px;">Select Android Build</div>
-        <h3 class="modal-title" id="apk-modal-title">Choose New or Old APK</h3>
-        <p class="modal-sub">Pick the version that matches your Android device.</p>
-      </div>
-      <button type="button" class="modal-close" id="apk-modal-close" aria-label="Close">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-    </div>
-
-    <div class="apk-choices">
-      <a class="apk-choice new" id="apk-opt-new" href="https://github.com/ranjitrai77/auraaudio-releases/releases/download/v1.4.27/AuraAudio-Android14%2B-arm64.apk" download>
-        <div class="apk-choice-top">
-          <div class="os-logo android" style="width:38px;height:38px;border-radius:11px;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.523 15.341a.75.75 0 1 1-.001-1.5.75.75 0 0 1 .001 1.5m-11.046 0a.75.75 0 1 1-.001-1.5.75.75 0 0 1 .001 1.5M17.9 10.22l1.49-2.58a.31.31 0 0 0-.114-.425.31.31 0 0 0-.425.114l-1.509 2.613A9.04 9.04 0 0 0 12 8.27c-1.922 0-3.7.599-5.342 1.672L5.149 7.329a.31.31 0 0 0-.425-.114.31.31 0 0 0-.114.425l1.49 2.58C3.52 11.61 1.75 14.12 1.5 17.07h21c-.25-2.95-2.02-5.46-4.6-6.85"/></svg>
-          </div>
-          <span class="tag-pill hot">Recommended</span>
-        </div>
-        <div>
-          <h4>New (Android 14+)</h4>
-          <p>64-bit ARM64 build for modern phones. Faster, smoother &amp; better battery.</p>
-        </div>
-        <div class="apk-choice-meta" id="apk-opt-new-meta">v1.4.27 · 99.6 MB · ARM64</div>
-        <span class="apk-choice-cta">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Download New APK
-        </span>
-      </a>
-
-      <a class="apk-choice" id="apk-opt-old" href="https://github.com/ranjitrai77/auraaudio-releases/releases/download/v1.4.27/AuraAudio-Android-Older-armv7.apk" download>
-        <div class="apk-choice-top">
-          <div class="os-logo android" style="width:38px;height:38px;border-radius:11px;opacity:0.85;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.523 15.341a.75.75 0 1 1-.001-1.5.75.75 0 0 1 .001 1.5m-11.046 0a.75.75 0 1 1-.001-1.5.75.75 0 0 1 .001 1.5M17.9 10.22l1.49-2.58a.31.31 0 0 0-.114-.425.31.31 0 0 0-.425.114l-1.509 2.613A9.04 9.04 0 0 0 12 8.27c-1.922 0-3.7.599-5.342 1.672L5.149 7.329a.31.31 0 0 0-.425-.114.31.31 0 0 0-.114.425l1.49 2.58C3.52 11.61 1.75 14.12 1.5 17.07h21c-.25-2.95-2.02-5.46-4.6-6.85"/></svg>
-          </div>
-          <span class="tag-pill">Older Phones</span>
-        </div>
-        <div>
-          <h4>Old (32-bit)</h4>
-          <p>ARMv7 compatibility build for older Android devices or if New fails to install.</p>
-        </div>
-        <div class="apk-choice-meta" id="apk-opt-old-meta">v1.4.27 · 98.6 MB · ARMv7</div>
-        <span class="apk-choice-cta">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Download Old APK
-        </span>
-      </a>
-    </div>
-
-    <div class="modal-hint">Not sure? Try <strong>New (Android 14+)</strong> first — most phones since 2019 are 64-bit.</div>
-  </div>
-</div>
-
-<div id="toast" role="status" aria-live="polite">UPI ID copied: trexix07@ptyes</div>
-
-<script>
-(() => {
-  // Share embedded logo across img tags
-  const logoSrc = document.getElementById('nav-logo').getAttribute('src');
-  document.getElementById('phone-brand-logo').src = logoSrc;
-  document.getElementById('album-logo').src = logoSrc;
-  document.getElementById('footer-logo').src = logoSrc;
-
-  // Populate bento wave bars
-  const waveWrap = document.getElementById('bento-wave');
-  for (let i = 0; i < 24; i++) {
-    const bar = document.createElement('span');
-    bar.style.animationDelay = (i * 0.08 % 1.2).toFixed(2) + 's';
-    bar.style.animationDuration = (0.9 + (i % 5) * 0.16).toFixed(2) + 's';
-    waveWrap.appendChild(bar);
-  }
-
-  // Fallback snapshot (real latest releases from GitHub)
-  const FALLBACK = {
-    android: {
-      tag: 'v1.4.27',
-      url: 'https://github.com/ranjitrai77/auraaudio-releases/releases/tag/v1.4.27',
-      assets: [
-        { name: 'AuraAudio-Android14+-arm64.apk', size: 104389336, download_count: 3, browser_download_url: 'https://github.com/ranjitrai77/auraaudio-releases/releases/download/v1.4.27/AuraAudio-Android14%2B-arm64.apk' },
-        { name: 'AuraAudio-Android-Older-armv7.apk', size: 103369515, download_count: 0, browser_download_url: 'https://github.com/ranjitrai77/auraaudio-releases/releases/download/v1.4.27/AuraAudio-Android-Older-armv7.apk' }
-      ]
-    },
-    desktop: {
-      tag: 'v1.1.9',
-      url: 'https://github.com/ranjitrai77/auraaudio-releases/releases/tag/v1.1.9',
-      assets: [
-        { name: 'AuraAudio-1.1.9-windows-amd64-setup.exe', size: 29434862, download_count: 0, browser_download_url: 'https://github.com/ranjitrai77/auraaudio-releases/releases/download/v1.1.9/AuraAudio-1.1.9-windows-amd64-setup.exe' },
-        { name: 'AuraAudio-1.1.9-windows-amd64-portable.zip', size: 34900681, download_count: 0, browser_download_url: 'https://github.com/ranjitrai77/auraaudio-releases/releases/download/v1.1.9/AuraAudio-1.1.9-windows-amd64-portable.zip' },
-        { name: 'AuraAudio-1.1.9-macos-universal.dmg', size: 47286272, download_count: 0, browser_download_url: 'https://github.com/ranjitrai77/auraaudio-releases/releases/download/v1.1.9/AuraAudio-1.1.9-macos-universal.dmg' },
-        { name: 'AuraAudio-1.1.9-linux-amd64.AppImage', size: 39799288, download_count: 0, browser_download_url: 'https://github.com/ranjitrai77/auraaudio-releases/releases/download/v1.1.9/AuraAudio-1.1.9-linux-amd64.AppImage' },
-        { name: 'AuraAudio_1.1.9_amd64.deb', size: 34466920, download_count: 0, browser_download_url: 'https://github.com/ranjitrai77/auraaudio-releases/releases/download/v1.1.9/AuraAudio_1.1.9_amd64.deb' },
-        { name: 'AuraAudio-1.1.9-linux-amd64.rpm', size: 39227948, download_count: 0, browser_download_url: 'https://github.com/ranjitrai77/auraaudio-releases/releases/download/v1.1.9/AuraAudio-1.1.9-linux-amd64.rpm' },
-        { name: 'AuraAudio-1.1.9-linux-amd64.flatpak', size: 33711848, download_count: 0, browser_download_url: 'https://github.com/ranjitrai77/auraaudio-releases/releases/download/v1.1.9/AuraAudio-1.1.9-linux-amd64.flatpak' },
-        { name: 'AuraAudio-1.1.9-linux-amd64.tar.gz', size: 42428538, download_count: 0, browser_download_url: 'https://github.com/ranjitrai77/auraaudio-releases/releases/download/v1.1.9/AuraAudio-1.1.9-linux-amd64.tar.gz' }
-      ]
-    }
-  };
-
-  const ICONS = {
-    android: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.523 15.341a.75.75 0 1 1-.001-1.5.75.75 0 0 1 .001 1.5m-11.046 0a.75.75 0 1 1-.001-1.5.75.75 0 0 1 .001 1.5M17.9 10.22l1.49-2.58a.31.31 0 0 0-.114-.425.31.31 0 0 0-.425.114l-1.509 2.613A9.04 9.04 0 0 0 12 8.27c-1.922 0-3.7.599-5.342 1.672L5.149 7.329a.31.31 0 0 0-.425-.114.31.31 0 0 0-.114.425l1.49 2.58C3.52 11.61 1.75 14.12 1.5 17.07h21c-.25-2.95-2.02-5.46-4.6-6.85"/></svg>',
-    windows: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M2 4.5 10.2 3.4v7.9H2V4.5zm9.3-1.2L22 2v9.3H11.3V3.3zM2 12.6h8.2v7.9L2 19.4v-6.8zm9.3 0H22V22l-10.7-1.3v-8.1z"/></svg>',
-    macos: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.59.68-1.11 1.79-.97 2.84 1.04.08 2.09-.53 2.73-1.3"/></svg>',
-    linux: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c-2.8 0-4.2 2.2-4.2 5.2 0 1.8-.4 3-1.4 4.4C5.1 13.4 4 15.6 4 17.5 4 19.6 5.5 21 7.8 21h8.4c2.3 0 3.8-1.4 3.8-3.5 0-1.9-1.1-4.1-2.4-5.9-1-1.4-1.4-2.6-1.4-4.4C16.2 4.2 14.8 2 12 2z"/><circle cx="10" cy="7.5" r="0.8" fill="currentColor"/><circle cx="14" cy="7.5" r="0.8" fill="currentColor"/><path d="M10 10.5c1 .8 3 .8 4 0"/></svg>',
-    checksum: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>'
-  };
-
-  function esc(val) {
-    return String(val ?? '').replace(/[&<>"']/g, ch => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-    }[ch]));
-  }
-  function safeDownloadUrl(url) {
-    try {
-      const u = new URL(url);
-      if (u.protocol === 'https:' && (u.hostname === 'github.com' || u.hostname.endsWith('.githubusercontent.com'))) {
-        return u.href;
-      }
-    } catch {}
-    return '#downloads';
-  }
-
-  function fmtSize(bytes) {
-    if (!bytes) return '—';
-    if (bytes < 1024) return bytes + ' B';
-    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
-    return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
-  }
-
-  function classifyAsset(asset, source, tag) {
-    const n = asset.name;
-    const low = n.toLowerCase();
-    if (low.endsWith('.apk')) {
-      const isArm64 = low.includes('arm64');
-      return {
-        platform: 'android',
-        title: isArm64 ? 'Android 14+ (64-bit)' : 'Older Android (32-bit)',
-        badge: isArm64 ? 'Recommended' : 'armv7',
-        hot: isArm64,
-        featured: isArm64,
-        version: tag,
-        asset
-      };
-    }
-    if (low.includes('windows') && low.endsWith('.exe')) {
-      return { platform: 'windows', title: 'Windows Installer (.exe)', badge: 'amd64 · NSIS', hot: true, featured: true, version: tag, asset };
-    }
-    if (low.includes('windows') && low.endsWith('.zip')) {
-      return { platform: 'windows', title: 'Windows Portable (.zip)', badge: 'No Install', hot: false, featured: false, version: tag, asset };
-    }
-    if (low.includes('macos') || low.endsWith('.dmg')) {
-      return { platform: 'macos', title: 'macOS Universal (.dmg)', badge: 'M1–M4 & Intel', hot: false, featured: false, version: tag, asset };
-    }
-    if (low.endsWith('.appimage')) return { platform: 'linux', title: 'Linux AppImage', badge: 'Portable', hot: false, featured: false, version: tag, asset };
-    if (low.endsWith('.deb')) return { platform: 'linux', title: 'Debian / Ubuntu (.deb)', badge: 'amd64', hot: false, featured: false, version: tag, asset };
-    if (low.endsWith('.rpm')) return { platform: 'linux', title: 'Fedora / RHEL (.rpm)', badge: 'amd64', hot: false, featured: false, version: tag, asset };
-    if (low.endsWith('.flatpak')) return { platform: 'linux', title: 'Linux Flatpak', badge: 'Sandboxed', hot: false, featured: false, version: tag, asset };
-    if (low.endsWith('.tar.gz')) return { platform: 'linux', title: 'Linux Archive (.tar.gz)', badge: 'amd64', hot: false, featured: false, version: tag, asset };
-    return { platform: source === 'android' ? 'android' : 'linux', title: n, badge: tag, hot: false, featured: false, version: tag, asset };
-  }
-
-  let currentFilter = 'all';
-  let allItems = [];
-
-  function buildList(data) {
-    const androidItems = (data.android.assets || []).filter(a => !a.name.toLowerCase().includes('sha256')).map(a => classifyAsset(a, 'android', data.android.tag));
-    const desktopItems = (data.desktop.assets || []).filter(a => !a.name.toLowerCase().includes('sha256')).map(a => classifyAsset(a, 'desktop', data.desktop.tag));
-    allItems = [...androidItems, ...desktopItems];
-
-    // Update hero CTA with latest Android ARM64 & Windows EXE
-    const arm64 = androidItems.find(i => i.hot) || androidItems[0];
-    const winExe = desktopItems.find(i => i.platform === 'windows' && i.asset.name.toLowerCase().endsWith('.exe'));
-    const armv7 = androidItems.find(i => !i.hot && i.asset.name.toLowerCase().includes('armv7'));
-    if (arm64) {
-      document.getElementById('hero-apk-btn').href = arm64.asset.browser_download_url;
-      document.getElementById('hero-apk-ver').textContent = 'Android ' + arm64.version;
-      document.getElementById('hero-apk-size').textContent = fmtSize(arm64.asset.size) + ' · ARM64';
-      const optNew = document.getElementById('apk-opt-new');
-      const optNewMeta = document.getElementById('apk-opt-new-meta');
-      if (optNew) optNew.href = arm64.asset.browser_download_url;
-      if (optNewMeta) optNewMeta.textContent = `${arm64.version} · ${fmtSize(arm64.asset.size)} · ARM64`;
-    }
-    if (armv7) {
-      const optOld = document.getElementById('apk-opt-old');
-      const optOldMeta = document.getElementById('apk-opt-old-meta');
-      if (optOld) optOld.href = armv7.asset.browser_download_url;
-      if (optOldMeta) optOldMeta.textContent = `${armv7.version} · ${fmtSize(armv7.asset.size)} · ARMv7`;
-    }
-    if (winExe) {
-      document.getElementById('hero-win-btn').href = winExe.asset.browser_download_url;
-      document.getElementById('hero-desk-ver').textContent = 'Desktop ' + winExe.version;
-    }
-    renderGrid();
-  }
-
-  function renderGrid() {
-    const grid = document.getElementById('dl-grid');
-    const visible = allItems.filter(item => {
-      if (currentFilter === 'all') return true;
-      return item.platform === currentFilter;
-    });
-    grid.innerHTML = visible.map(item => `
-      <article class="glass-card dl-card ${item.featured ? 'featured' : ''}">
-        <div class="dl-top">
-          <div class="os-logo ${esc(item.platform)}">${ICONS[item.platform] || ICONS.checksum}</div>
-          <span class="tag-pill ${item.hot ? 'hot' : ''}">${esc(item.badge)}</span>
-        </div>
-        <div>
-          <div class="dl-title">${esc(item.title)}</div>
-          <div class="dl-file">${esc(item.asset.name)}</div>
-        </div>
-        <div class="dl-meta">
-          <span>${esc(item.version)} · ${esc(fmtSize(item.asset.size))}</span>
-          <span>${typeof item.asset.download_count === 'number' ? esc(item.asset.download_count) + ' downloads' : 'GitHub'}</span>
-        </div>
-        <a class="dl-btn" href="${esc(safeDownloadUrl(item.asset.browser_download_url))}" rel="noopener noreferrer" download>
+        <a href="#downloads" class="btn btn-primary btn-sm">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          One-Click Download
+          <span class="nav-cta-text">Download</span>
         </a>
-      </article>
-    `).join('');
-    bindSpotlight();
-  }
+      </div>
+    </div>
+  </header>
 
-  async function syncGitHub() {
-    const btn = document.getElementById('refresh-btn');
-    const status = document.getElementById('dl-status-text');
-    const heroText = document.getElementById('hero-sync-text');
-    btn.classList.add('spinning');
-    status.textContent = 'Syncing live GitHub Releases…';
-    try {
-      const [aRes, dRes] = await Promise.all([
-        fetch('https://api.github.com/repos/ranjitrai77/auraaudio-releases/releases/latest', { headers: { Accept: 'application/vnd.github+json' } }),
-        fetch('https://api.github.com/repos/ranjitrai77/auraaudio-releases/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
-      ]);
-      if (!aRes.ok || !dRes.ok) throw new Error('API unavailable');
-      const [aData, dData] = await Promise.all([aRes.json(), dRes.json()]);
-      buildList({
-        android: { tag: aData.tag_name, url: aData.html_url, assets: aData.assets },
-        desktop: { tag: dData.tag_name, url: dData.html_url, assets: dData.assets }
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Android v1.4.28 · Desktop v1.2.1</div>
+          <h1>Pure music. Zero noise. One theme everywhere.</h1>
+          <p class="hero-lead">
+            Stream ad-free with real-time synced lyrics, offline playback, and a fast native Go desktop engine. Pick your AuraAudio appearance theme below and watch both platforms transform live.
+          </p>
+          <div class="hero-cta">
+            <a id="hero-primary-btn" href="https://github.com/ranjitrai77/spottyflixxa-android/releases/download/v1.4.28/AuraAudio-Android14%2B-arm64.apk" class="btn btn-primary" download>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span id="hero-primary-label">Download Android APK</span>
+            </a>
+            <a href="#downloads" class="btn btn-secondary">All Builds (Android &amp; Desktop)</a>
+          </div>
+          <div class="hero-meta">
+            <span id="hero-os-hint">Recommended build ready</span>
+            <span>·</span>
+            <span>Direct downloads · No ads</span>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE LIVE PREVIEW -->
+        <div class="stage">
+          <div class="device-switch" role="tablist" aria-label="Preview platform">
+            <button class="device-tab active" data-device="desktop" type="button" role="tab" aria-selected="true">Desktop Player</button>
+            <button class="device-tab" data-device="android" type="button" role="tab" aria-selected="false">Android App</button>
+          </div>
+
+          <div id="player-stage" class="player-stage is-playing">
+            <div class="window-bar">
+              <div class="window-dots"><i></i><i></i><i></i></div>
+              <div id="window-title" class="window-title">AuraAudio Desktop · 1.2.1</div>
+              <div id="active-theme-label" class="window-title">Default</div>
+            </div>
+
+            <div class="preview-layout">
+              <div class="cover-art">
+                <img src="assets/logo.png" alt="AuraAudio artwork" />
+                <div class="eq-bars" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+              <div class="track-meta">
+                <h3>Midnight Echoes</h3>
+                <p>AuraAudio Spatial · Synced Lyrics</p>
+                <div class="seek-row">
+                  <div id="seek-track" class="seek-track" title="Click to seek">
+                    <div id="seek-fill" class="seek-fill"></div>
+                  </div>
+                  <div class="seek-times">
+                    <span id="time-now">1:18</span>
+                    <span>3:24</span>
+                  </div>
+                </div>
+                <div class="controls-row">
+                  <button id="prev-btn" class="ctrl-btn" type="button" aria-label="Previous line">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+                  </button>
+                  <button id="play-btn" class="ctrl-btn play" type="button" aria-label="Pause or play preview">
+                    <svg id="play-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                  </button>
+                  <button id="next-btn" class="ctrl-btn" type="button" aria-label="Next line">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="lyrics-box" id="lyrics-box">
+              <div class="lyric-line">Turn down the static, let the bass breathe</div>
+              <div class="lyric-line active">Every theme in sync from pocket to screen</div>
+              <div class="lyric-line">No interruptions, just crystal-clear sound</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THEME STUDIO -->
+    <section id="themes" class="section reveal">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="eyebrow">Live Appearance Studio</div>
+            <h2>Same 5 themes on Android &amp; Desktop</h2>
+            <p>Click any appearance to preview it live across this page and inside the player mockup above. Every build ships with Dark &amp; Light modes.</p>
+          </div>
+        </div>
+
+        <div class="theme-grid" id="theme-grid">
+          <button class="theme-card active" data-set-theme="default" type="button">
+            <div class="swatches"><i style="background:#0c0c0e"></i><i style="background:#e63946"></i><i style="background:#f5f5f7"></i></div>
+            <div><strong>Default</strong><span>Aura obsidian with signature crimson accent</span></div>
+          </button>
+          <button class="theme-card" data-set-theme="simple_x" type="button">
+            <div class="swatches"><i style="background:#000000"></i><i style="background:#1c1c1c"></i><i style="background:#ffffff"></i></div>
+            <div><strong>Simple X</strong><span>Pure black minimalism with crisp white controls</span></div>
+          </button>
+          <button class="theme-card" data-set-theme="glass_morphism" type="button">
+            <div class="swatches"><i style="background:#44232a"></i><i style="background:#ff9aa8"></i><i style="background:#b8d7f5"></i></div>
+            <div><strong>Glass Morphism</strong><span>Frosted translucent cards and soft ambient glow</span></div>
+          </button>
+          <button class="theme-card" data-set-theme="dotter" type="button">
+            <div class="swatches"><i style="background:#141828"></i><i style="background:#ff6b3d"></i><i style="background:#f5efe6"></i></div>
+            <div><strong>Dotter</strong><span>Retro halftone editorial navy, coral and cream</span></div>
+          </button>
+          <button class="theme-card" data-set-theme="mario_theme" type="button">
+            <div class="swatches"><i style="background:#3a9bdc"></i><i style="background:#ffb820"></i><i style="background:#5cc84a"></i></div>
+            <div><strong>Mario Theme</strong><span>Playful 8-bit sky, plum and golden coin accents</span></div>
+          </button>
+          <button class="theme-card" data-set-theme="pookie" type="button">
+            <div class="swatches"><i style="background:#231a26"></i><i style="background:#f7a8c4"></i><i style="background:#c9b6f2"></i></div>
+            <div><strong>Pookie</strong><span>Cozy plum night sky with pastel blush pink</span></div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOWNLOADS HUB -->
+    <section id="downloads" class="section reveal">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="eyebrow">One-Click Downloads</div>
+            <h2>Get the latest AuraAudio builds</h2>
+            <p>Direct downloads for both Android (v1.4.28 with latest theme fixes) and Desktop (v1.2.1 with unified 5-theme engine). No source archives clutter.</p>
+          </div>
+        </div>
+
+        <div class="tabs" id="dl-tabs" role="tablist" aria-label="Filter downloads by platform">
+          <button class="tab active" data-filter="all" type="button">All Platforms</button>
+          <button class="tab" data-filter="android" type="button">Android (APK)</button>
+          <button class="tab" data-filter="windows" type="button">Windows</button>
+          <button class="tab" data-filter="macos" type="button">macOS</button>
+          <button class="tab" data-filter="linux" type="button">Linux</button>
+        </div>
+
+        <div id="dl-android-group" data-group="android">
+          <div class="dl-group-title">Android <small>v1.4.28 · Latest APK</small></div>
+          <div class="dl-grid" id="grid-android"></div>
+        </div>
+
+        <div id="dl-desktop-group" data-group="desktop">
+          <div class="dl-group-title">Desktop <small>v1.2.1 · Native Go</small></div>
+          <div class="dl-grid" id="grid-desktop"></div>
+        </div>
+
+        <div class="sync-bar">
+          <span id="sync-status">Showing latest verified builds · Android v1.4.28 &amp; Desktop v1.2.1</span>
+          <a href="https://github.com/ranjitrai77/spottyflixxa-desktop/releases/download/v1.2.1/SHA256SUMS.txt" target="_blank" rel="noopener">Verify SHA256 Checksums ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="section reveal">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="eyebrow">Built Different</div>
+            <h2>Fast, clean, and tuned for listening</h2>
+          </div>
+        </div>
+        <div class="feat-grid">
+          <div class="feat-card">
+            <div class="feat-num">01</div>
+            <h3>Real-Time Synced Lyrics</h3>
+            <p>Line-by-line timed lyrics across both Android and Desktop so every track feels alive.</p>
+          </div>
+          <div class="feat-card">
+            <div class="feat-num">02</div>
+            <h3>Offline Playback</h3>
+            <p>Download songs locally for travel and low-network listening with zero buffering.</p>
+          </div>
+          <div class="feat-card">
+            <div class="feat-num">03</div>
+            <h3>Native Go Desktop</h3>
+            <p>Hardware-accelerated rendering with bundled ffmpeg, yt-dlp, and zero Electron bloat.</p>
+          </div>
+          <div class="feat-card">
+            <div class="feat-num">04</div>
+            <h3>Unified Appearance</h3>
+            <p>Simple X, Glass Morphism, Dotter, Mario Theme, and Pookie — identical on phone and PC.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUPPORT SECTION -->
+    <section id="support" class="section reveal">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="eyebrow">Support the Creator</div>
+            <h2>Keep AuraAudio free &amp; improving</h2>
+            <p>Enjoying AuraAudio? Follow updates on Instagram or support future builds via UPI or Buy Me a Coffee.</p>
+          </div>
+        </div>
+
+        <div class="support-grid">
+          <!-- Instagram -->
+          <div class="support-card">
+            <div>
+              <div class="support-top">
+                <div class="support-icon" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                </div>
+                <div>
+                  <h3>Instagram</h3>
+                  <p>@rai_satyam7</p>
+                </div>
+              </div>
+              <p style="margin-top:14px;">DM feedback, theme ideas, bug reports, or follow along for new AuraAudio drop announcements.</p>
+            </div>
+            <div class="support-actions">
+              <a href="https://instagram.com/rai_satyam7" target="_blank" rel="noopener" class="btn btn-primary">Follow @rai_satyam7</a>
+            </div>
+          </div>
+
+          <!-- UPI -->
+          <div class="support-card">
+            <div>
+              <div class="support-top">
+                <img src="assets/upi.png" alt="UPI QR code" class="qr-thumb" />
+                <div>
+                  <h3>Support via UPI</h3>
+                  <p>Instant zero-fee transfer</p>
+                </div>
+              </div>
+              <div class="upi-box" style="margin-top:14px;">
+                <span id="upi-id">trexix07@ptyes</span>
+                <button id="copy-upi" class="btn btn-secondary btn-sm" type="button">Copy</button>
+              </div>
+            </div>
+            <div class="support-actions">
+              <a href="upi://pay?pa=trexix07@ptyes&amp;pn=Satyam%20Rai&amp;cu=INR" class="btn btn-primary">Pay via UPI</a>
+            </div>
+          </div>
+
+          <!-- Buy Me a Coffee -->
+          <div class="support-card">
+            <div>
+              <div class="support-top">
+                <img src="assets/bmac.png" alt="Buy Me a Coffee QR" class="qr-thumb" />
+                <div>
+                  <h3>Buy Me a Coffee</h3>
+                  <p>buymeacoffee.com/solosatyam</p>
+                </div>
+              </div>
+              <p style="margin-top:14px;">Fuel late-night bug fixes, new themes, and faster Android &amp; Desktop releases.</p>
+            </div>
+            <div class="support-actions">
+              <a href="https://buymeacoffee.com/solosatyam" target="_blank" rel="noopener" class="btn btn-primary">Buy solosatyam a Coffee</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-inner">
+      <div>© 2027 <strong>AuraAudio</strong> · Crafted by <a href="https://instagram.com/rai_satyam7" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;">@rai_satyam7</a></div>
+      <div class="foot-links">
+        <a href="#downloads">Downloads</a>
+        <a href="#themes">Themes</a>
+        <a href="https://instagram.com/rai_satyam7" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://buymeacoffee.com/solosatyam" target="_blank" rel="noopener">Buy Me a Coffee</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">Copied!</div>
+
+  <script>
+    const THEME_NAMES = {
+      default: "Default",
+      simple_x: "Simple X",
+      glass_morphism: "Glass Morphism",
+      dotter: "Dotter",
+      mario_theme: "Mario Theme",
+      pookie: "Pookie"
+    };
+
+    const DOWNLOADS = [
+      {
+        group: "android",
+        platform: "android",
+        title: "Android 14+ (ARM64)",
+        desc: "Best for modern 64-bit phones. Includes AuraAppearance theme fixes.",
+        version: "v1.4.28",
+        size: "94.0 MB",
+        badge: "Recommended",
+        recommended: true,
+        url: "https://github.com/ranjitrai77/spottyflixxa-android/releases/download/v1.4.28/AuraAudio-Android14%2B-arm64.apk"
+      },
+      {
+        group: "android",
+        platform: "android",
+        title: "Older Android (ARMv7)",
+        desc: "32-bit compatibility APK for older Android devices.",
+        version: "v1.4.28",
+        size: "93.1 MB",
+        badge: "32-bit",
+        url: "https://github.com/ranjitrai77/spottyflixxa-android/releases/download/v1.4.28/AuraAudio-Android-Older-armv7.apk"
+      },
+      {
+        group: "desktop",
+        platform: "windows",
+        title: "Windows Setup (.exe)",
+        desc: "Standard NSIS installer for Windows 10/11 (amd64).",
+        version: "v1.2.1",
+        size: "28.1 MB",
+        badge: "Recommended",
+        recommended: true,
+        url: "https://github.com/ranjitrai77/spottyflixxa-desktop/releases/download/v1.2.1/AuraAudio-1.2.1-windows-amd64-setup.exe"
+      },
+      {
+        group: "desktop",
+        platform: "windows",
+        title: "Windows Portable (.zip)",
+        desc: "Extract anywhere and launch AuraAudio.exe without installing.",
+        version: "v1.2.1",
+        size: "33.3 MB",
+        badge: "Portable",
+        url: "https://github.com/ranjitrai77/spottyflixxa-desktop/releases/download/v1.2.1/AuraAudio-1.2.1-windows-amd64-portable.zip"
+      },
+      {
+        group: "desktop",
+        platform: "macos",
+        title: "macOS Universal (.dmg)",
+        desc: "Native build for Apple Silicon (M1–M4) & Intel Macs.",
+        version: "v1.2.1",
+        size: "44.9 MB",
+        badge: "Universal",
+        url: "https://github.com/ranjitrai77/spottyflixxa-desktop/releases/download/v1.2.1/AuraAudio-1.2.1-macos-universal.dmg"
+      },
+      {
+        group: "desktop",
+        platform: "linux",
+        title: "Linux AppImage",
+        desc: "Run on any distro — just make executable and launch.",
+        version: "v1.2.1",
+        size: "38.0 MB",
+        badge: "AppImage",
+        url: "https://github.com/ranjitrai77/spottyflixxa-desktop/releases/download/v1.2.1/AuraAudio-1.2.1-linux-amd64.AppImage"
+      },
+      {
+        group: "desktop",
+        platform: "linux",
+        title: "Linux DEB Package",
+        desc: "For Ubuntu, Debian, Linux Mint, and Pop!_OS (amd64).",
+        version: "v1.2.1",
+        size: "32.9 MB",
+        badge: ".deb",
+        url: "https://github.com/ranjitrai77/spottyflixxa-desktop/releases/download/v1.2.1/auraaudio_1.2.1_amd64.deb"
+      },
+      {
+        group: "desktop",
+        platform: "linux",
+        title: "Linux Flatpak",
+        desc: "Sandboxed package for Flatpak-enabled Linux systems.",
+        version: "v1.2.1",
+        size: "32.2 MB",
+        badge: "Flatpak",
+        url: "https://github.com/ranjitrai77/spottyflixxa-desktop/releases/download/v1.2.1/AuraAudio-1.2.1-linux-amd64.flatpak"
+      },
+      {
+        group: "desktop",
+        platform: "linux",
+        title: "Linux RPM Package",
+        desc: "For Fedora, openSUSE, and RHEL-based distributions.",
+        version: "v1.2.1",
+        size: "37.4 MB",
+        badge: ".rpm",
+        url: "https://github.com/ranjitrai77/spottyflixxa-desktop/releases/download/v1.2.1/AuraAudio-1.2.1-linux-amd64.rpm"
+      },
+      {
+        group: "desktop",
+        platform: "linux",
+        title: "Linux Archive (.tar.gz)",
+        desc: "Portable binary tarball for custom setups.",
+        version: "v1.2.1",
+        size: "40.5 MB",
+        badge: "tar.gz",
+        url: "https://github.com/ranjitrai77/spottyflixxa-desktop/releases/download/v1.2.1/auraaudio-1.2.1-linux-amd64.tar.gz"
+      }
+    ];
+
+    function platformIcon(platform) {
+      if (platform === "android") {
+        return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>`;
+      }
+      if (platform === "windows") {
+        return `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5l7.5-1v7H3v-6zm8.5-1.2L21 3v8.5h-9.5V4.3zM3 12.5h7.5v7L3 18.5v-6zm8.5 0H21V21l-9.5-1.3v-7.2z"/></svg>`;
+      }
+      if (platform === "macos") {
+        return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>`;
+      }
+      return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>`;
+    }
+
+    function renderDownloads(filter = "all") {
+      const androidGrid = document.getElementById("grid-android");
+      const desktopGrid = document.getElementById("grid-desktop");
+      const androidGroup = document.getElementById("dl-android-group");
+      const desktopGroup = document.getElementById("dl-desktop-group");
+
+      const makeCard = (item) => `
+        <article class="dl-card${item.recommended ? " featured" : ""}">
+          <div>
+            <div class="dl-top">
+              <div class="dl-icon">${platformIcon(item.platform)}</div>
+              <span class="dl-tag${item.recommended ? " rec" : ""}">${item.badge}</span>
+            </div>
+            <h4>${item.title}</h4>
+            <p>${item.desc}</p>
+            <div class="dl-meta">
+              <span>${item.version}</span>
+              <span>${item.size}</span>
+            </div>
+          </div>
+          <a href="${item.url}" class="btn ${item.recommended ? "btn-primary" : "btn-secondary"} btn-sm dl-btn" download>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download
+          </a>
+        </article>`;
+
+      const androidItems = DOWNLOADS.filter(d => d.group === "android" && (filter === "all" || filter === d.platform));
+      const desktopItems = DOWNLOADS.filter(d => d.group === "desktop" && (filter === "all" || filter === d.platform));
+
+      androidGrid.innerHTML = androidItems.map(makeCard).join("");
+      desktopGrid.innerHTML = desktopItems.map(makeCard).join("");
+
+      androidGroup.classList.toggle("hidden", androidItems.length === 0);
+      desktopGroup.classList.toggle("hidden", desktopItems.length === 0);
+    }
+
+    // Detect OS to personalize hero download button
+    function detectOS() {
+      const ua = navigator.userAgent.toLowerCase();
+      const btn = document.getElementById("hero-primary-btn");
+      const label = document.getElementById("hero-primary-label");
+      const hint = document.getElementById("hero-os-hint");
+      if (/android/.test(ua)) {
+        btn.href = DOWNLOADS[0].url;
+        label.textContent = "Download Android APK";
+        hint.textContent = "Detected Android · v1.4.28 ARM64";
+      } else if (/win/.test(ua)) {
+        btn.href = DOWNLOADS[2].url;
+        label.textContent = "Download for Windows";
+        hint.textContent = "Detected Windows · v1.2.1 Setup EXE";
+      } else if (/mac/.test(ua)) {
+        btn.href = DOWNLOADS[4].url;
+        label.textContent = "Download for macOS";
+        hint.textContent = "Detected macOS · v1.2.1 Universal DMG";
+      } else if (/linux/.test(ua)) {
+        btn.href = DOWNLOADS[5].url;
+        label.textContent = "Download for Linux";
+        hint.textContent = "Detected Linux · v1.2.1 AppImage";
+      }
+    }
+
+    // Theme switching (synced across page + preview)
+    const root = document.documentElement;
+    function setTheme(theme) {
+      root.dataset.theme = theme;
+      localStorage.setItem("aura-theme", theme);
+      document.getElementById("active-theme-label").textContent = THEME_NAMES[theme] || "Default";
+      document.querySelectorAll(".theme-card").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.setTheme === theme);
       });
-      status.textContent = `Live: ${aData.tag_name} & ${dData.tag_name}`;
-      heroText.textContent = `Live · Android ${aData.tag_name} · Desktop ${dData.tag_name}`;
-    } catch {
-      buildList(FALLBACK);
-      status.textContent = 'Preview snapshot (v1.4.27 & v1.1.9) · Auto-syncs live when deployed';
-      heroText.textContent = 'Auto-Synced · Android v1.4.27 & Desktop v1.1.9';
-    } finally {
-      setTimeout(() => btn.classList.remove('spinning'), 450);
     }
-  }
 
-  document.querySelectorAll('.tab').forEach(tab => {
-    tab.addEventListener('click', () => {
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-      currentFilter = tab.dataset.filter;
-      renderGrid();
+    function setMode(mode) {
+      root.dataset.mode = mode;
+      localStorage.setItem("aura-mode", mode);
+      const icon = document.getElementById("mode-icon");
+      if (mode === "light") {
+        icon.innerHTML = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`;
+      } else {
+        icon.innerHTML = `<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>`;
+      }
+    }
+
+    // Toast helper
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    // Live interactive preview player
+    let playing = true;
+    let progress = 38;
+    const lyrics = Array.from(document.querySelectorAll("#lyrics-box .lyric-line"));
+    let lyricIdx = 1;
+
+    function updateLyric(idx) {
+      lyricIdx = (idx + lyrics.length) % lyrics.length;
+      lyrics.forEach((el, i) => el.classList.toggle("active", i === lyricIdx));
+    }
+
+    function formatTime(pct) {
+      const total = 204;
+      const sec = Math.floor((pct / 100) * total);
+      return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
+    }
+
+    setInterval(() => {
+      if (!playing) return;
+      progress = (progress + 0.8) % 100;
+      document.getElementById("seek-fill").style.width = progress + "%";
+      document.getElementById("time-now").textContent = formatTime(progress);
+      if (Math.floor(progress) % 33 === 0) updateLyric(lyricIdx + 1);
+    }, 500);
+
+    document.getElementById("play-btn").addEventListener("click", () => {
+      playing = !playing;
+      document.getElementById("player-stage").classList.toggle("is-playing", playing);
+      document.getElementById("play-icon").innerHTML = playing
+        ? `<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>`
+        : `<polygon points="6 4 20 12 6 20 6 4"/>`;
     });
-  });
-  document.getElementById('refresh-btn').addEventListener('click', syncGitHub);
 
-  // Render immediately with snapshot, then try live GitHub API sync
-  buildList(FALLBACK);
-  syncGitHub();
+    document.getElementById("prev-btn").addEventListener("click", () => updateLyric(lyricIdx - 1));
+    document.getElementById("next-btn").addEventListener("click", () => updateLyric(lyricIdx + 1));
 
-  // Glass card cursor-spotlight glow
-  function bindSpotlight() {
-    document.querySelectorAll('.glass-card').forEach(card => {
-      if (card.dataset.spotBound) return;
-      card.dataset.spotBound = '1';
-      card.addEventListener('pointermove', e => {
-        if (e.pointerType !== 'mouse') return;
-        const r = card.getBoundingClientRect();
-        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    document.getElementById("seek-track").addEventListener("click", (e) => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      progress = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+      document.getElementById("seek-fill").style.width = progress + "%";
+      document.getElementById("time-now").textContent = formatTime(progress);
+    });
+
+    // Device preview switch
+    document.querySelectorAll(".device-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".device-tab").forEach(t => {
+          t.classList.remove("active");
+          t.setAttribute("aria-selected", "false");
+        });
+        tab.classList.add("active");
+        tab.setAttribute("aria-selected", "true");
+        const isAndroid = tab.dataset.device === "android";
+        document.getElementById("player-stage").classList.toggle("mode-android", isAndroid);
+        document.getElementById("window-title").textContent = isAndroid
+          ? "AuraAudio Android · 1.4.28"
+          : "AuraAudio Desktop · 1.2.1";
       });
     });
-  }
-  bindSpotlight();
 
-  // 3D Smartphone Mouse Tilt
-  const stage = document.getElementById('phone-stage');
-  const phoneBody = document.getElementById('phone-body');
-  stage.addEventListener('pointermove', e => {
-    if (e.pointerType !== 'mouse') return;
-    const r = stage.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    phoneBody.style.transform = `rotateY(${(x * 26).toFixed(2)}deg) rotateX(${(-y * 20).toFixed(2)}deg)`;
-  });
-  stage.addEventListener('pointerleave', () => {
-    phoneBody.style.transform = '';
-  });
-
-  // Interactive Phone Player (Play/Pause, Seek, Synced Lyrics)
-  const lyricsPool = [
-    ['Turn up the bass, let the night unfold', 'Crimson echoes in the obsidian glow', 'Zero ads, just pure soundwaves flow'],
-    ['Lost in the static, found in the beat', 'Every lyric lights up right on screen', 'No limits left between sound and dream'],
-    ['Midnight highway, windows rolled down', 'Crystal audio echoing all around', 'AuraAudio owns the underground']
-  ];
-  let trackIdx = 0;
-  let playing = true;
-  let elapsed = 84;
-  const total = 228;
-  let lyricTick = 1;
-
-  const vinyl = document.getElementById('vinyl-ring');
-  const albumLogo = document.getElementById('album-logo');
-  const eq = document.getElementById('phone-eq');
-  const playIcon = document.getElementById('play-icon');
-  const fill = document.getElementById('katana-fill');
-  const timeNow = document.getElementById('time-now');
-  const lyricEls = [...document.querySelectorAll('#mini-lyrics .lyric-line')];
-
-  function fmtTime(sec) {
-    return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
-  }
-  function updateLyrics() {
-    const lines = lyricsPool[trackIdx];
-    lyricEls.forEach((el, idx) => {
-      el.textContent = lines[idx];
-      el.classList.toggle('active', idx === lyricTick);
+    // Theme buttons
+    document.querySelectorAll(".theme-card").forEach(card => {
+      card.addEventListener("click", () => {
+        setTheme(card.dataset.setTheme);
+        showToast(`Theme switched to ${THEME_NAMES[card.dataset.setTheme]}`);
+      });
     });
-  }
-  document.getElementById('play-btn').addEventListener('click', () => {
-    playing = !playing;
-    vinyl.classList.toggle('paused', !playing);
-    albumLogo.classList.toggle('paused', !playing);
-    eq.classList.toggle('paused', !playing);
-    playIcon.innerHTML = playing
-      ? '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>'
-      : '<path d="M8 5v14l11-7z"/>';
-  });
-  function switchTrack(dir) {
-    trackIdx = (trackIdx + dir + lyricsPool.length) % lyricsPool.length;
-    elapsed = 12;
-    lyricTick = 0;
-    const titles = ['Midnight Crimson', 'Obsidian Pulse', 'Neon Horizon'];
-    document.querySelector('.track-title').textContent = titles[trackIdx];
-    updateLyrics();
-  }
-  document.getElementById('prev-btn').addEventListener('click', () => switchTrack(-1));
-  document.getElementById('next-btn').addEventListener('click', () => switchTrack(1));
 
-  setInterval(() => {
-    if (!playing) return;
-    elapsed = (elapsed + 1) % total;
-    fill.style.width = ((elapsed / total) * 100).toFixed(1) + '%';
-    timeNow.textContent = fmtTime(elapsed);
-    if (elapsed % 3 === 0) {
-      lyricTick = (lyricTick + 1) % 3;
-      updateLyrics();
-    }
-  }, 1000);
+    // Mode toggle
+    document.getElementById("mode-toggle").addEventListener("click", () => {
+      setMode(root.dataset.mode === "dark" ? "light" : "dark");
+    });
 
-  // Copy UPI Toast
-  const toast = document.getElementById('toast');
-  let toastTimer;
-  document.getElementById('copy-upi-btn').addEventListener('click', async () => {
-    const upi = 'trexix07@ptyes';
-    try { await navigator.clipboard.writeText(upi); } catch {
-      const ta = document.createElement('textarea');
-      ta.value = upi; document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); } catch {}
-      document.body.removeChild(ta);
-    }
-    toast.textContent = 'UPI ID copied: ' + upi;
-    toast.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
-  });
+    // Download filter tabs
+    document.querySelectorAll("#dl-tabs .tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll("#dl-tabs .tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        renderDownloads(tab.dataset.filter);
+      });
+    });
 
-
-
-  // Android New vs Old Popup Modal
-  const apkModal = document.getElementById('apk-modal');
-  const apkModalClose = document.getElementById('apk-modal-close');
-  function openApkModal(e) {
-    if (e) e.preventDefault();
-    apkModal.hidden = false;
-    requestAnimationFrame(() => apkModal.classList.add('open'));
-    document.body.style.overflow = 'hidden';
-  }
-  function closeApkModal() {
-    apkModal.classList.remove('open');
-    document.body.style.overflow = '';
-    setTimeout(() => { if (!apkModal.classList.contains('open')) apkModal.hidden = true; }, 240);
-  }
-  document.getElementById('hero-apk-btn').addEventListener('click', openApkModal);
-  apkModalClose.addEventListener('click', closeApkModal);
-  apkModal.addEventListener('click', e => { if (e.target === apkModal) closeApkModal(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && apkModal.classList.contains('open')) closeApkModal(); });
-  document.querySelectorAll('.apk-choice').forEach(opt => {
-    opt.addEventListener('click', () => setTimeout(closeApkModal, 120));
-  });
-
-  // Instant download confirmation toast (does NOT prevent native browser download)
-  document.addEventListener('click', e => {
-    const a = e.target.closest('a[href*="/releases/download/"]');
-    if (!a) return;
-    const raw = a.getAttribute('href').split('/').pop() || 'file';
-    const fname = decodeURIComponent(raw);
-    toast.textContent = 'Starting download: ' + fname;
-    toast.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
-  });
-
-  // Scroll-triggered reveal animations
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(en => {
-      if (en.isIntersecting) {
-        en.target.classList.add('in');
-        io.unobserve(en.target);
+    // Copy UPI
+    document.getElementById("copy-upi").addEventListener("click", async () => {
+      const id = document.getElementById("upi-id").textContent.trim();
+      try {
+        await navigator.clipboard.writeText(id);
+        showToast(`Copied UPI ID: ${id}`);
+      } catch {
+        showToast(id);
       }
     });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach((el, i) => {
-    el.style.transitionDelay = Math.min((i % 4) * 70, 220) + 'ms';
-    io.observe(el);
-  });
 
-  // Ambient Floating Soundwave Particles Canvas
-  const canvas = document.getElementById('fx-canvas');
-  const ctx = canvas.getContext('2d');
-  let W = 0, H = 0, pointerX = -999, pointerY = -999;
-  const particles = [];
-
-  function resize() {
-    const dpr = window.innerWidth < 768 ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
-    W = window.innerWidth; H = window.innerHeight;
-    canvas.width = Math.floor(W * dpr); canvas.height = Math.floor(H * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  resize();
-  window.addEventListener('resize', resize, { passive: true });
-  window.addEventListener('pointermove', e => {
-    if (e.pointerType !== 'mouse') return;
-    pointerX = e.clientX; pointerY = e.clientY;
-  }, { passive: true });
-
-  const COUNT = window.innerWidth < 640 ? 22 : Math.min(54, Math.max(30, Math.floor(window.innerWidth / 24)));
-  for (let i = 0; i < COUNT; i++) {
-    particles.push({
-      x: Math.random() * W,
-      y: Math.random() * H,
-      r: Math.random() * 2.2 + 0.7,
-      vx: (Math.random() - 0.5) * 0.35,
-      vy: -Math.random() * 0.45 - 0.12,
-      a: Math.random() * 0.55 + 0.18,
-      crimson: Math.random() < 0.62
-    });
-  }
-
-  let t = 0;
-  let rafId = 0;
-  let running = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const waveStep = W < 768 ? 52 : 40;
-  function draw() {
-    if (!running || document.hidden) { rafId = 0; return; }
-    t += 0.012;
-    ctx.clearRect(0, 0, W, H);
-
-    // Smooth lightweight flowing soundwave lines at bottom
-    const step = W < 768 ? 52 : 40;
-    for (let line = 0; line < 2; line++) {
-      ctx.beginPath();
-      const baseY = H * (0.8 + line * 0.06);
-      const amp = 14 + line * 6;
-      for (let x = 0; x <= W + step; x += step) {
-        const y = baseY + Math.sin(x * 0.0055 + t * (1.05 + line * 0.35) + line * 1.7) * amp;
-        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      }
-      ctx.strokeStyle = `rgba(229, 9, 20, ${0.14 - line * 0.04})`;
-      ctx.lineWidth = 1.4;
-      ctx.stroke();
-    }
-
-    // Fast glow particles (no expensive ctx.shadowBlur!)
-    const hasPointer = pointerX > 0 && pointerY > 0;
-    for (let i = 0; i < particles.length; i++) {
-      const p = particles[i];
-      p.x += p.vx;
-      p.y += p.vy;
-      if (hasPointer) {
-        const dx = p.x - pointerX, dy = p.y - pointerY;
-        const d2 = dx * dx + dy * dy;
-        if (d2 < 14400 && d2 > 0) {
-          const inv = 0.6 / Math.sqrt(d2);
-          p.x += dx * inv;
-          p.y += dy * inv;
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add("in");
+          observer.unobserve(e.target);
         }
-      }
-      if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
-      if (p.x < -10) p.x = W + 10;
-      if (p.x > W + 10) p.x = -10;
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
 
-      if (p.crimson) {
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r * 3.1, 0, 6.2832);
-        ctx.fillStyle = `rgba(229, 9, 20, ${(p.a * 0.18).toFixed(3)})`;
-        ctx.fill();
-      }
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, 6.2832);
-      ctx.fillStyle = p.crimson ? `rgba(255, 46, 59, ${p.a})` : `rgba(255, 255, 255, ${(p.a * 0.6).toFixed(3)})`;
-      ctx.fill();
+    // Optional live refresh from public auraaudio-releases (keeps latest verified links if public repo has newer)
+    async function syncPublicReleases() {
+      try {
+        const res = await fetch("https://api.github.com/repos/ranjitrai77/auraaudio-releases/releases/latest");
+        if (!res.ok) return;
+        const data = await res.json();
+        const apks = (data.assets || []).filter(a => a.name.endsWith(".apk"));
+        if (apks.length > 0) {
+          document.getElementById("sync-status").textContent = `Live synced with auraaudio-releases (${data.tag_name})`;
+        }
+      } catch {}
     }
-    rafId = requestAnimationFrame(draw);
-  }
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && running && !rafId) rafId = requestAnimationFrame(draw);
-  });
-  if (running) rafId = requestAnimationFrame(draw);
-})();
-</script>
+
+    // Boot
+    const savedTheme = localStorage.getItem("aura-theme");
+    const savedMode = localStorage.getItem("aura-mode");
+    if (savedTheme && THEME_NAMES[savedTheme]) setTheme(savedTheme);
+    if (savedMode === "light" || savedMode === "dark") setMode(savedMode);
+    renderDownloads("all");
+    detectOS();
+    syncPublicReleases();
+  </script>
 </body>
 </html>
