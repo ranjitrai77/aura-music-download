@@ -1888,7 +1888,7 @@
       (n) => /windows.*portable.*\.zip$/i.test(n),
       (n) => /macos.*\.dmg$/i.test(n),
       (n) => /linux.*\.appimage$/i.test(n),
-      (n) => /amd64\.deb$/i.test(n),
+      (n) => /amd64.*\.deb$/i.test(n),
       (n) => /linux.*\.flatpak$/i.test(n),
       (n) => /linux.*\.rpm$/i.test(n),
       (n) => /linux.*\.tar\.gz$/i.test(n)
@@ -1908,7 +1908,8 @@
           let found = null;
           let foundTag = item.version;
           for (const rel of published) {
-            const asset = (rel.assets || []).find(a => matcher && matcher(a.name));
+            const assets = rel.assets || [];
+            const asset = (matcher && (assets.find(a => matcher(a.name) && !/minimal/i.test(a.name)) || assets.find(a => matcher(a.name)))) || null;
             if (asset) {
               found = asset;
               foundTag = rel.tag_name || item.version;
